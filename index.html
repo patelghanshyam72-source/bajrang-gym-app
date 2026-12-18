@@ -21,26 +21,16 @@ button.secondary{background:#333;margin:4px 3px 4px 0}button.danger{background:#
 small,.muted{color:var(--muted)}.plan{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #eee}
 .item{border:1px solid #e5e7eb;padding:12px;border-radius:11px;margin:9px 0}
 .item strong{display:block}.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.hidden{display:none!important}.gold{color:#9a701c}.receipt{border:1px dashed #777;padding:15px;border-radius:10px;background:#fff}
+.hidden{display:none!important}.gold{color:#9a701c}.receipt{border:1px dashed #777;padding:15px;border-radius:10px;background:#fff}.year-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cal-month{border:1px solid #e5e7eb;border-radius:10px;padding:8px;min-width:0}.cal-month h3{font-size:15px;margin:2px 0 8px;color:#8a6417}.cal-table{width:100%;border-collapse:collapse;text-align:center;font-size:11px}.cal-table th{color:#777;font-weight:700;padding:3px 0}.cal-table td{padding:5px 0;border-radius:5px}.cal-table td.today{background:#f3e4b9;font-weight:800}.weekday{font-size:10px;color:#777}
 footer{text-align:center;padding:18px;color:#666;font-size:12px}
 @media print{header,.tabs,.no-print,footer{display:none!important}body{background:white}.card{box-shadow:none}}
-</style>
-<link rel="manifest" href="./manifest.webmanifest">
-<meta name="theme-color" content="#171717">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="icon" href="./icons/icon-192.png">
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-}
-</script>
-\n</head>
+</style></head>
 <body>
 <header><h1>BAJRANG GYM</h1><p>FITNESS • STRENGTH • DISCIPLINE</p><p>Shiv Shakti Arcade, Kadi-Detroj Rd, Detroj, Gujarat 382120</p></header>
 <main>
 <div class="tabs no-print">
 <button class="tab active" data-tab="home">ડેશબોર્ડ</button><button class="tab" data-tab="add">સભ્ય ઉમેરો</button>
-<button class="tab" data-tab="members">સભ્યો / ફી</button><button class="tab" data-tab="backup">સેટિંગ્સ</button>
+<button class="tab" data-tab="members">સભ્યો / ફી</button><button class="tab" data-tab="calendar">વર્ષ કેલેન્ડર</button><button class="tab" data-tab="backup">સેટિંગ્સ</button>
 </div>
 <section id="home">
 <div class="card"><h2>જિમનો હિસાબ</h2><div class="grid">
@@ -58,11 +48,16 @@ if ("serviceWorker" in navigator) {
 <label>સભ્યનું નામ</label><input id="name" placeholder="પૂરું નામ">
 <label>મોબાઇલ નંબર</label><input id="phone" inputmode="numeric" maxlength="10" placeholder="10 અંકનો નંબર">
 <label>મેમ્બરશિપ પ્લાન</label><select id="plan"><option value="1000|માસિક પ્લાન|1">માસિક – ₹1,000</option><option value="2500|ત્રિમાસિક પ્લાન|3">ત્રિમાસિક – ₹2,500</option><option value="4500|અર્ધવાર્ષિક પ્લાન|6">અર્ધવાર્ષિક – ₹4,500</option><option value="8000|વાર્ષિક પ્લાન|12">વાર્ષિક – ₹8,000</option></select>
+<label>ફી મળ્યાની તારીખ</label><input id="receivedDate" type="date">
+<label>ફી કયા મહિનાથી ગણવાની? (પ્લાનનો પહેલો મહિનો)</label><input id="feeMonth" type="month">
 <label>ચુકવણી પદ્ધતિ</label><select id="method"><option>UPI</option><option>Cash</option></select>
 <label>ચુકવણીની સ્થિતિ</label><select id="paid"><option value="yes">ફી મળી ગઈ</option><option value="no">ફી બાકી</option></select>
 <button class="primary" id="save">સભ્ય સાચવો</button><p class="muted">UPI પસંદ કરવાથી પેમેન્ટ એપ ખુલશે. ચુકવણી થયા પછી જ અહીં “ફી મળી ગઈ” પસંદ કરો. આ એપ પેમેન્ટ આપમેળે ચકાસતી નથી.</p>
 </div></section>
 <section id="members" class="hidden"><div class="card"><h2>સભ્યો અને ફી રેકોર્ડ</h2><input id="search" placeholder="નામ અથવા મોબાઇલથી શોધો"><div id="list"></div></div></section>
+<section id="calendar" class="hidden"><div class="card"><h2>વાર્ષિક કેલેન્ડર – તારીખ અને વાર</h2>
+<label>કોઈપણ વર્ષ પસંદ કરો (આગળનાં વર્ષો સહિત)</label><input id="calendarYear" type="number" inputmode="numeric" min="1900" max="9999" step="1" placeholder="વર્ષ લખો">
+<p class="muted">દરેક મહિનામાં તારીખ સાથે અઠવાડિયાનો વાર દર્શાવેલ છે. ફી મળ્યાની તારીખ નોંધતી વખતે આ કેલેન્ડર જોઈ શકો છો.</p><div id="yearCalendar" class="year-grid"></div></div></section>
 <section id="backup" class="hidden"><div class="card"><h2>સેટિંગ્સ અને બેકઅપ</h2>
 <label>એડમિન PIN બદલો (ડિફોલ્ટ 1234)</label><input id="newpin" inputmode="numeric" maxlength="8" placeholder="નવો PIN">
 <button class="secondary" id="setpin">PIN સાચવો</button>
@@ -79,6 +74,7 @@ let members=JSON.parse(localStorage.getItem(KEY)||'[]');
 const money=n=>'₹'+Number(n||0).toLocaleString('en-IN');
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function persist(){localStorage.setItem(KEY,JSON.stringify(members));render()}
+const guMonths=['જાન્યુઆરી','ફેબ્રુઆરી','માર્ચ','એપ્રિલ','મે','જૂન','જુલાઈ','ઓગસ્ટ','સપ્ટેમ્બર','ઓક્ટોબર','નવેમ્બર','ડિસેમ્બર'];const guDays=['રવિ','સોમ','મંગળ','બુધ','ગુરુ','શુક્ર','શનિ'];function weekday(d){return ['રવિવાર','સોમવાર','મંગળવાર','બુધવાર','ગુરુવાર','શુક્રવાર','શનિવાર'][new Date(d).getDay()]};function renderCalendar(){let y=Number(document.getElementById('calendarYear').value||new Date().getFullYear()),html='';for(let m=0;m<12;m++){let first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate(),cells='';for(let i=0;i<first;i++)cells+='<td></td>';for(let d=1;d<=days;d++){let dt=new Date(y,m,d),today=dt.toDateString()===new Date().toDateString();cells+=`<td class="${today?'today':''}" title="${weekday(dt)}">${d}</td>`;if((first+d)%7===0)cells+='</tr><tr>';}html+=`<div class="cal-month"><h3>${guMonths[m]} ${y}</h3><table class="cal-table"><thead><tr>${guDays.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody><tr>${cells}</tr></tbody></table></div>`;}document.getElementById('yearCalendar').innerHTML=html}
 function tab(t){document.querySelectorAll('section').forEach(x=>x.classList.add('hidden'));document.getElementById(t).classList.remove('hidden');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===t));render()}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 document.getElementById('save').onclick=()=>{
@@ -88,25 +84,27 @@ document.getElementById('save').onclick=()=>{
  let paid=document.getElementById('paid').value==='yes',method=document.getElementById('method').value;
  if(method==='UPI'&&paid){let url='upi://pay?pa=amitthakor8498-1@okicici&pn=BAJRANG%20GYM&am='+amount+'&cu=INR&tn='+encodeURIComponent(name+' - '+plan);location.href=url;
  if(!confirm('UPI એપમાં ચુકવણી પૂર્ણ કરી? હા દબાવો તો જ રેકોર્ડમાં ફી મળ્યાનું નોંધાશે.'))paid=false;}
- let start=new Date(),due=new Date(start);due.setMonth(due.getMonth()+Number(months));
- members.unshift({id:Date.now(),name,phone,plan,months:Number(months),amount:Number(amount),method,paid,joined:start.toISOString(),due:due.toISOString(),payments:paid?[{date:start.toISOString(),amount:Number(amount),method}]:[]});
- persist();['name','phone'].forEach(id=>document.getElementById(id).value='');document.getElementById('paid').value='yes';tab('members');
+ let start=new Date(),received=new Date((document.getElementById('receivedDate').value||new Date().toISOString().slice(0,10))+'T12:00:00'),feeMonth=document.getElementById('feeMonth').value||new Date().toISOString().slice(0,7),due=new Date(feeMonth+'-01T12:00:00');due.setMonth(due.getMonth()+Number(months));
+ members.unshift({id:Date.now(),name,phone,plan,months:Number(months),amount:Number(amount),method,paid,joined:start.toISOString(),due:due.toISOString(),payments:paid?[{date:received.toISOString(),feeMonth,months:Number(months),amount:Number(amount),method}]:[]});
+ persist();['name','phone'].forEach(id=>document.getElementById(id).value='');document.getElementById('paid').value='yes';document.getElementById('receivedDate').value=new Date().toISOString().slice(0,10);document.getElementById('feeMonth').value=new Date().toISOString().slice(0,7);tab('members');
 };
 function render(){
  let paid=members.flatMap(m=>m.payments||[]),now=new Date(),monthSum=paid.filter(p=>{let d=new Date(p.date);return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear()}).reduce((a,p)=>a+p.amount,0);
  document.getElementById('count').textContent=members.length;document.getElementById('total').textContent=money(paid.reduce((a,p)=>a+p.amount,0));document.getElementById('monthTotal').textContent=money(monthSum);document.getElementById('due').textContent=members.filter(m=>!m.paid).length;
- document.getElementById('recent').innerHTML=paid.length?paid.slice(-5).reverse().map(p=>`<div class="plan"><span>${new Date(p.date).toLocaleDateString('en-IN')} • ${esc(p.method)}</span><b>${money(p.amount)}</b></div>`).join(''):'હજુ કોઈ ચુકવણી નથી.';
+ document.getElementById('recent').innerHTML=paid.length?paid.slice(-5).reverse().map(p=>`<div class="plan"><span>મળ્યાની તારીખ: ${new Date(p.date).toLocaleDateString('en-IN')} (${weekday(p.date)})<br>ફી મહિનો: ${monthRange(p.feeMonth,p.months)} • ${esc(p.method)}</span><b>${money(p.amount)}</b></div>`).join(''):'હજુ કોઈ ચુકવણી નથી.';
  let q=(document.getElementById('search')?.value||'').toLowerCase();
- document.getElementById('list').innerHTML=members.filter(m=>(m.name+' '+m.phone).toLowerCase().includes(q)).map(m=>`<div class="item"><strong>${esc(m.name)} <span class="gold">${money(m.amount)}</span></strong><small>${esc(m.phone)} • ${esc(m.plan)} • ${m.paid?'ફી મળી':'ફી બાકી'}</small><div class="actions"><button class="secondary" onclick="receipt(${m.id})">રસીદ</button>${m.paid?'':`<button class="secondary" onclick="collect(${m.id})">ફી મળી</button>`}<button class="secondary danger" onclick="removeMember(${m.id})">ડિલીટ</button></div></div>`).join('')||'<p class="muted">કોઈ સભ્ય મળ્યો નથી.</p>';
+ document.getElementById('list').innerHTML=members.filter(m=>(m.name+' '+m.phone).toLowerCase().includes(q)).map(m=>`<div class="item"><strong>${esc(m.name)} <span class="gold">${money(m.amount)}</span></strong><small>${esc(m.phone)} • ${esc(m.plan)} • ${m.paid?'ફી મળી':'ફી બાકી'}</small>${(m.payments||[]).map(p=>`<p class="muted">મળ્યાની તારીખ: ${new Date(p.date).toLocaleDateString('en-IN')} (${weekday(p.date)})<br>ફી મહિનો: ${monthRange(p.feeMonth,p.months)} • ${esc(p.method)}</p>`).join('')}<div class="actions"><button class="secondary" onclick="receipt(${m.id})">રસીદ</button>${m.paid?'':`<button class="secondary" onclick="collect(${m.id})">ફી મળી</button>`}<button class="secondary danger" onclick="removeMember(${m.id})">ડિલીટ</button></div></div>`).join('')||'<p class="muted">કોઈ સભ્ય મળ્યો નથી.</p>';
 }
-document.getElementById('search').addEventListener('input',render);
-function collect(id){let m=members.find(x=>x.id===id);if(!m)return;let pin=prompt('એડમિન PIN દાખલ કરો');if(pin!==(localStorage.getItem(PINKEY)||'1234'))return alert('ખોટો PIN');let method=prompt('ચુકવણી Cash કે UPI?',m.method||'Cash');if(!method)return;m.paid=true;m.method=method;m.payments=m.payments||[];m.payments.push({date:new Date().toISOString(),amount:m.amount,method});persist()}
+document.getElementById('search').addEventListener('input',render);document.getElementById('calendarYear').addEventListener('input',()=>{let v=Number(document.getElementById('calendarYear').value);if(v>=1900&&v<=9999)renderCalendar()});
+function collect(id){let m=members.find(x=>x.id===id);if(!m)return;let pin=prompt('એડમિન PIN દાખલ કરો');if(pin!==(localStorage.getItem(PINKEY)||'1234'))return alert('ખોટો PIN');let method=prompt('ચુકવણી Cash કે UPI?',m.method||'Cash');if(!method)return;let received=prompt('ફી મળ્યાની તારીખ (YYYY-MM-DD)',new Date().toISOString().slice(0,10));if(!received)return;if(!/^\d{4}-\d{2}-\d{2}$/.test(received))return alert('તારીખ YYYY-MM-DD માં નાખો');let feeMonth=prompt('ફી કયા મહિનાથી? (YYYY-MM)',new Date().toISOString().slice(0,7));if(!feeMonth||!/^\d{4}-\d{2}$/.test(feeMonth))return alert('મહિનો YYYY-MM માં નાખો');m.paid=true;m.method=method;m.payments=m.payments||[];m.payments.push({date:new Date(received+'T12:00:00').toISOString(),feeMonth,months:Number(m.months||1),amount:m.amount,method});persist()}
 function removeMember(id){let pin=prompt('ડિલીટ કરવા એડમિન PIN દાખલ કરો');if(pin!==(localStorage.getItem(PINKEY)||'1234'))return alert('ખોટો PIN');if(confirm('આ સભ્યનો રેકોર્ડ ડિલીટ કરવો છે?')){members=members.filter(m=>m.id!==id);persist()}}
-function receipt(id){let m=members.find(x=>x.id===id);if(!m)return;let w=window.open('','_blank');w.document.write(`<html><meta charset="utf-8"><title>BAJRANG GYM Receipt</title><body style="font-family:Arial;padding:25px"><div class="receipt"><h2 style="color:#a87919">BAJRANG GYM</h2><p>Shiv Shakti Arcade, Kadi-Detroj Rd, Detroj, Gujarat 382120</p><hr><h3>ફી રસીદ</h3><p>સભ્ય: ${esc(m.name)}</p><p>મોબાઇલ: ${esc(m.phone)}</p><p>પ્લાન: ${esc(m.plan)}</p><p>રકમ: ${money(m.amount)}</p><p>પેમેન્ટ: ${m.paid?'મળ્યું':'બાકી'} (${esc(m.method)})</p><p>તારીખ: ${new Date(m.joined).toLocaleDateString('en-IN')}</p><p>આભાર!</p></div><button onclick="print()">Print / Save PDF</button></body></html>`);w.document.close()}
+function monthRange(start,months){if(!start)return 'જૂનો રેકોર્ડ — મહિનો નોંધાયેલ નથી';let [y,mo]=start.split('-').map(Number),n=Math.max(1,Number(months||1));let a=new Date(y,mo-1,1),b=new Date(y,mo-1+n-1,1);let fmt=d=>d.toLocaleDateString('gu-IN',{month:'long',year:'numeric'});return n===1?fmt(a):fmt(a)+' થી '+fmt(b)}
+function receipt(id){let m=members.find(x=>x.id===id);if(!m)return;let w=window.open('','_blank');w.document.write(`<html><meta charset="utf-8"><title>BAJRANG GYM Receipt</title><body style="font-family:Arial;padding:25px"><div class="receipt"><h2 style="color:#a87919">BAJRANG GYM</h2><p>Shiv Shakti Arcade, Kadi-Detroj Rd, Detroj, Gujarat 382120</p><hr><h3>ફી રસીદ</h3><p>સભ્ય: ${esc(m.name)}</p><p>મોબાઇલ: ${esc(m.phone)}</p><p>પ્લાન: ${esc(m.plan)}</p><p>રકમ: ${money(m.amount)}</p><p>પેમેન્ટ: ${m.paid?'મળ્યું':'બાકી'} (${esc(m.method)})</p><p>સભ્ય નોંધણી તારીખ: ${new Date(m.joined).toLocaleDateString('en-IN')}</p><h4>ફી ચુકવણીની વિગત</h4>${(m.payments||[]).map(p=>`<p>ફી મળ્યાની તારીખ: ${new Date(p.date).toLocaleDateString('en-IN')} (${weekday(p.date)})<br>ફી મહિનો: ${monthRange(p.feeMonth,p.months)}<br>રકમ: ${money(p.amount)} • ${esc(p.method)}</p>`).join('')||'<p>હજુ ચુકવણી નોંધાઈ નથી.</p>'}<p>આભાર!</p></div><button onclick="print()">Print / Save PDF</button></body></html>`);w.document.close()}
 document.getElementById('setpin').onclick=()=>{let p=document.getElementById('newpin').value;if(!/^\d{4,8}$/.test(p))return alert('4 થી 8 અંકનો PIN નાખો');localStorage.setItem(PINKEY,p);document.getElementById('newpin').value='';alert('PIN બદલાયો')};
 document.getElementById('export').onclick=()=>download('bajrang-gym-backup.json',JSON.stringify({members,pin:localStorage.getItem(PINKEY)||'1234'},null,2),'application/json');
 function download(name,data,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
 document.getElementById('restore').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.members))throw 0;if(!confirm('હાલનો ડેટા બદલીને બેકઅપ લાવવો?'))return;members=x.members;localStorage.setItem(PINKEY,x.pin||'1234');persist();alert('બેકઅપ રિસ્ટોર થયો')}catch{alert('ખોટી બેકઅપ ફાઇલ')}};r.readAsText(f)};
 document.getElementById('csv').onclick=()=>{let rows=[['Name','Phone','Plan','Amount','Payment method','Paid','Joined'],...members.map(m=>[m.name,m.phone,m.plan,m.amount,m.method,m.paid?'Yes':'No',new Date(m.joined).toLocaleDateString('en-IN')])];download('bajrang-gym-members.csv','\ufeff'+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv;charset=utf-8')};
-render();
+document.getElementById('receivedDate').value=new Date().toISOString().slice(0,10);document.getElementById('feeMonth').value=new Date().toISOString().slice(0,7);
+document.getElementById('calendarYear').value=new Date().getFullYear();renderCalendar();render();
 </script></body></html>
