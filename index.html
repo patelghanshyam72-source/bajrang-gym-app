@@ -8,7 +8,7 @@
 body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Noto Sans Gujarati",sans-serif;color:var(--ink)}
 header{background:#171717;color:white;padding:22px 16px;text-align:center;border-bottom:4px solid var(--gold)}
 header h1{margin:0;color:var(--gold);letter-spacing:2px;font-size:26px}header p{margin:5px 0 0;font-size:12px;color:#ddd}
-main{max-width:760px;margin:auto;padding:14px}.menu-bar{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}.menu-title{font-weight:800;color:#8a6417}.menu-toggle{width:48px;height:44px;font-size:25px;padding:4px;background:#171717;color:var(--gold);border:1px solid var(--gold);border-radius:10px}.tabs{display:none;gap:7px;flex-direction:column;margin:0 0 12px;padding:10px;background:#fff;border:1px solid #e5e7eb;border-radius:14px;box-shadow:0 8px 24px #00000014}.tabs.open{display:flex}.tabs .tab{text-align:left;width:100%;padding:13px 14px}.tabs .tab.active{background:var(--gold);color:#171717}.menu-backdrop{display:none;position:fixed;inset:0;background:#0008;z-index:8}.menu-backdrop.show{display:block}.tabs{position:absolute;left:14px;right:14px;top:168px;z-index:9;max-height:70vh;overflow:auto}.menu-bar{position:relative;z-index:10}
+main{max-width:760px;margin:auto;padding:14px}.tabs{display:flex;gap:7px;overflow:auto;margin-bottom:12px}
 button,.tab{border:0;border-radius:10px;padding:11px 14px;font-weight:650;background:#252525;color:white;cursor:pointer}
 .tab{white-space:nowrap;background:#ddd;color:#222}.tab.active{background:var(--gold);color:#171717}
 .card{background:white;border-radius:15px;padding:16px;margin:12px 0;box-shadow:0 2px 12px #0000000c}
@@ -28,10 +28,10 @@ footer{text-align:center;padding:18px;color:#666;font-size:12px}
 <body>
 <header><h1>BAJRANG GYM</h1><p>FITNESS • STRENGTH • DISCIPLINE</p><p>Shiv Shakti Arcade, Kadi-Detroj Rd, Detroj, Gujarat 382120</p></header>
 <main>
-<div class="menu-bar no-print"><span class="menu-title">BAJRANG GYM MENU</span><button type="button" class="menu-toggle" id="menuToggle" aria-label="મેનુ ખોલો" aria-expanded="false">☰</button></div><div class="menu-backdrop" id="menuBackdrop"></div><nav class="tabs no-print" id="mainMenu" aria-label="મુખ્ય મેનુ">
-<button class="tab active" data-tab="home">🏠 ડેશબોર્ડ</button><button class="tab" data-tab="add">➕ સભ્ય ઉમેરો</button>
-<button class="tab" data-tab="members">👥 સભ્યો / ફી</button><button class="tab" data-tab="ledger">📒 સભ્ય ખાતાવહી</button><button class="tab" data-tab="calendar">📅 વર્ષ કેલેન્ડર</button><button class="tab" data-tab="backup">⚙️ સેટિંગ્સ અને બેકઅપ</button>
-</nav>
+<div class="tabs no-print">
+<button class="tab active" data-tab="home">ડેશબોર્ડ</button><button class="tab" data-tab="add">સભ્ય ઉમેરો</button>
+<button class="tab" data-tab="members">સભ્યો / ફી</button><button class="tab" data-tab="ledger">સભ્ય ખાતાવહી</button><button class="tab" data-tab="calendar">વર્ષ કેલેન્ડર</button><button class="tab" data-tab="backup">સેટિંગ્સ</button>
+</div>
 <section id="home">
 <div class="card"><h2>જિમનો હિસાબ</h2><div class="grid">
 <div class="stat">કુલ સભ્યો<b id="count">0</b></div><div class="stat">કુલ વસૂલાત<b id="total">₹0</b></div>
@@ -44,6 +44,7 @@ footer{text-align:center;padding:18px;color:#666;font-size:12px}
 <div class="plan"><span>ત્રિમાસિક – 3 મહિના</span><b>₹2,500</b></div>
 <div class="plan"><span>અર્ધવાર્ષિક – 6 મહિના</span><b>₹4,500</b></div>
 <div class="plan"><span>વાર્ષિક – 12 મહિના</span><b>₹8,000</b></div></div>
+<div class="notice">ડ્યુ નિયમ: ફી મળ્યાની તારીખથી પ્લાનના મહિના પૂરા થયા પછીના બીજા દિવસે ડ્યુ ગણાશે. ઉદાહરણ: 7 ડિસેમ્બર 2026ની ફી માટે માસિક 8 જાન્યુઆરી, ત્રિમાસિક 8 માર્ચ, અર્ધવાર્ષિક 8 જૂન અને વાર્ષિક 8 ડિસેમ્બર 2027.</div>
 <div class="card"><h2>તાજેતરની ચુકવણીઓ</h2><div id="recent" class="muted">હજુ કોઈ ચુકવણી નથી.</div></div>
 </section>
 <section id="add" class="hidden"><div class="card"><h2>નવો સભ્ય ઉમેરો</h2>
@@ -79,13 +80,8 @@ const money=n=>'₹'+Number(n||0).toLocaleString('en-IN');
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function persist(){localStorage.setItem(KEY,JSON.stringify(members));render()}
 const guMonths=['જાન્યુઆરી','ફેબ્રુઆરી','માર્ચ','એપ્રિલ','મે','જૂન','જુલાઈ','ઓગસ્ટ','સપ્ટેમ્બર','ઓક્ટોબર','નવેમ્બર','ડિસેમ્બર'];const guDays=['રવિ','સોમ','મંગળ','બુધ','ગુરુ','શુક્ર','શનિ'];function weekday(d){return ['રવિવાર','સોમવાર','મંગળવાર','બુધવાર','ગુરુવાર','શુક્રવાર','શનિવાર'][new Date(d).getDay()]};function renderCalendar(){let y=Number(document.getElementById('calendarYear').value||new Date().getFullYear()),html='';for(let m=0;m<12;m++){let first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate(),cells='';for(let i=0;i<first;i++)cells+='<td></td>';for(let d=1;d<=days;d++){let dt=new Date(y,m,d),today=dt.toDateString()===new Date().toDateString();cells+=`<td class="${today?'today':''}" title="${weekday(dt)}">${d}</td>`;if((first+d)%7===0)cells+='</tr><tr>';}html+=`<div class="cal-month"><h3>${guMonths[m]} ${y}</h3><table class="cal-table"><thead><tr>${guDays.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody><tr>${cells}</tr></tbody></table></div>`;}document.getElementById('yearCalendar').innerHTML=html}
-function closeMenu(){document.getElementById('mainMenu').classList.remove('open');document.getElementById('menuBackdrop').classList.remove('show');document.getElementById('menuToggle').setAttribute('aria-expanded','false')}
-document.getElementById('menuToggle').onclick=()=>{let open=document.getElementById('mainMenu').classList.toggle('open');document.getElementById('menuBackdrop').classList.toggle('show',open);document.getElementById('menuToggle').setAttribute('aria-expanded',String(open));document.getElementById('menuToggle').textContent=open?'✕':'☰'};
-document.getElementById('menuBackdrop').onclick=()=>{closeMenu();document.getElementById('menuToggle').textContent='☰'};
-function tab(t){closeMenu();document.getElementById('menuToggle').textContent='☰';document.querySelectorAll('section').forEach(x=>x.classList.add('hidden'));document.getElementById(t).classList.remove('hidden');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===t));render()}
+function tab(t){document.querySelectorAll('section').forEach(x=>x.classList.add('hidden'));document.getElementById(t).classList.remove('hidden');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===t));render()}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
-// ચુકવણીની તારીખના દિવસથી આગળના મહિનાની ડ્યુ તારીખ ગણો; મહિનાના અંતે દિવસ ઉપલબ્ધ ન હોય તો છેલ્લો દિવસ લો.
-function addMonthsFromPayment(value, count){let d=value instanceof Date?new Date(value):new Date(value+'T12:00:00');let day=d.getDate(), target=new Date(d.getFullYear(),d.getMonth()+Number(count),1,12);let last=new Date(target.getFullYear(),target.getMonth()+1,0).getDate();target.setDate(Math.min(day,last));return target;}
 document.getElementById('save').onclick=()=>{
  let name=document.getElementById('name').value.trim(),phone=document.getElementById('phone').value.trim();
  if(!name||!/^\d{10}$/.test(phone)){alert('નામ અને સાચો 10 અંકનો મોબાઇલ નંબર દાખલ કરો.');return}
@@ -93,14 +89,30 @@ document.getElementById('save').onclick=()=>{
  let paid=document.getElementById('paid').value==='yes',method=document.getElementById('method').value;
  if(method==='UPI'&&paid){let url='upi://pay?pa=amitthakor8498-1@okicici&pn=BAJRANG%20GYM&am='+amount+'&cu=INR&tn='+encodeURIComponent(name+' - '+plan);location.href=url;
  if(!confirm('UPI એપમાં ચુકવણી પૂર્ણ કરી? હા દબાવો તો જ રેકોર્ડમાં ફી મળ્યાનું નોંધાશે.'))paid=false;}
- let start=new Date(),received=new Date((document.getElementById('receivedDate').value||new Date().toISOString().slice(0,10))+'T12:00:00'),feeMonth=document.getElementById('feeMonth').value||new Date().toISOString().slice(0,7),due=paid?addMonthsFromPayment(received,Number(months)):addMonthsFromPayment(new Date(feeMonth+'-01T12:00:00'),Number(months));
+ let start=new Date(),received=new Date((document.getElementById('receivedDate').value||new Date().toISOString().slice(0,10))+'T12:00:00'),feeMonth=document.getElementById('feeMonth').value||new Date().toISOString().slice(0,7),due=paid?dueDateFromPayment(received,Number(months)):new Date(feeMonth+'-01T12:00:00');if(!paid)due.setMonth(due.getMonth()+Number(months));
  members.unshift({id:Date.now(),name,phone,plan,months:Number(months),amount:Number(amount),method,paid,joined:start.toISOString(),due:due.toISOString(),payments:paid?[{date:received.toISOString(),feeMonth,months:Number(months),amount:Number(amount),method}]:[]});
  persist();['name','phone'].forEach(id=>document.getElementById(id).value='');document.getElementById('paid').value='yes';document.getElementById('receivedDate').value=new Date().toISOString().slice(0,10);document.getElementById('feeMonth').value=new Date().toISOString().slice(0,7);tab('members');
 };
+// Due-date rule for every plan: the paid period runs for the selected
+// number of months from the payment date. The next due date is the day
+// AFTER the matching date in the month following that paid period.
+// Examples for payment received on 7 Dec 2026:
+// monthly 8 Jan 2027; quarterly 8 Mar 2027;
+// half-yearly 8 Jun 2027; annual 8 Dec 2027.
+function dueDateFromPayment(paymentDate,months){
+ let paidOn=new Date(paymentDate);
+ if(isNaN(paidOn.getTime())) paidOn=new Date();
+ const count=Math.max(1,Math.min(12,Number(months)||1));
+ const targetMonth=new Date(paidOn.getFullYear(),paidOn.getMonth()+count,1,12);
+ const lastDay=new Date(targetMonth.getFullYear(),targetMonth.getMonth()+1,0,12).getDate();
+ const anniversaryDay=Math.min(paidOn.getDate(),lastDay);
+ // Add one calendar day after the period's anniversary, not a fixed 24 hours.
+ return new Date(targetMonth.getFullYear(),targetMonth.getMonth(),anniversaryDay+1,12);
+}
 function dueInfo(m){
  let base=null, months=Number(m.months||1);
  let ps=(m.payments||[]).slice().sort((a,b)=>new Date(b.date)-new Date(a.date));
- if(ps.length){let p=ps[0];base=addMonthsFromPayment(new Date(p.date),Number(p.months||months));}
+ if(ps.length){let p=ps[0];base=dueDateFromPayment(p.date,Number(p.months||months));}
  else if(m.due){base=new Date(m.due);}
  else {let fm=(m.feeMonth||new Date(m.joined||Date.now()).toISOString().slice(0,7));let [y,mo]=fm.split('-').map(Number);base=new Date(y,mo-1,1,12);}
  if(!base||isNaN(base.getTime()))base=new Date();
@@ -140,7 +152,7 @@ function renderLedger(selectedId){
  <div class="item"><h3>દરેક મહિનાની અલગ વિગત</h3>${monthly.length?monthly.map((x,i)=>`<div class="ledger-month"><span>${i+1}. ${x.month}<br><small>મળ્યાની તારીખ: ${x.date} • ${esc(x.method)}</small></span><b>${money(x.amount)}</b></div>`).join(''):'<p class="muted">માસિક રેકોર્ડ ઉપલબ્ધ નથી.</p>'}</div>`;
 }
 document.getElementById('ledgerSearch').addEventListener('input',()=>renderLedger());
-function collect(id){let m=members.find(x=>x.id===id);if(!m)return;let pin=prompt('એડમિન PIN દાખલ કરો');if(pin!==(localStorage.getItem(PINKEY)||'1234'))return alert('ખોટો PIN');let method=prompt('ચુકવણી Cash કે UPI?',m.method||'Cash');if(!method)return;let received=prompt('ફી મળ્યાની તારીખ (YYYY-MM-DD)',new Date().toISOString().slice(0,10));if(!received)return;if(!/^\d{4}-\d{2}-\d{2}$/.test(received))return alert('તારીખ YYYY-MM-DD માં નાખો');let feeMonth=prompt('ફી કયા મહિનાથી? (YYYY-MM)',new Date().toISOString().slice(0,7));if(!feeMonth||!/^\d{4}-\d{2}$/.test(feeMonth))return alert('મહિનો YYYY-MM માં નાખો');m.paid=true;m.method=method;m.payments=m.payments||[];let receivedDate=new Date(received+'T12:00:00');m.payments.push({date:receivedDate.toISOString(),feeMonth,months:Number(m.months||1),amount:m.amount,method});m.due=addMonthsFromPayment(receivedDate,Number(m.months||1)).toISOString();persist()}
+function collect(id){let m=members.find(x=>x.id===id);if(!m)return;let pin=prompt('એડમિન PIN દાખલ કરો');if(pin!==(localStorage.getItem(PINKEY)||'1234'))return alert('ખોટો PIN');let method=prompt('ચુકવણી Cash કે UPI?',m.method||'Cash');if(!method)return;let received=prompt('ફી મળ્યાની તારીખ (YYYY-MM-DD)',new Date().toISOString().slice(0,10));if(!received)return;if(!/^\d{4}-\d{2}-\d{2}$/.test(received))return alert('તારીખ YYYY-MM-DD માં નાખો');let feeMonth=prompt('ફી કયા મહિનાથી? (YYYY-MM)',new Date().toISOString().slice(0,7));if(!feeMonth||!/^\d{4}-\d{2}$/.test(feeMonth))return alert('મહિનો YYYY-MM માં નાખો');m.paid=true;m.method=method;m.payments=m.payments||[];let receivedDate=new Date(received+'T12:00:00');m.payments.push({date:receivedDate.toISOString(),feeMonth,months:Number(m.months||1),amount:m.amount,method});m.due=dueDateFromPayment(receivedDate,Number(m.months||1)).toISOString();persist()}
 function removeMember(id){let pin=prompt('ડિલીટ કરવા એડમિન PIN દાખલ કરો');if(pin!==(localStorage.getItem(PINKEY)||'1234'))return alert('ખોટો PIN');if(confirm('આ સભ્યનો રેકોર્ડ ડિલીટ કરવો છે?')){members=members.filter(m=>m.id!==id);persist()}}
 function monthRange(start,months){if(!start)return 'જૂનો રેકોર્ડ — મહિનો નોંધાયેલ નથી';let [y,mo]=start.split('-').map(Number),n=Math.max(1,Number(months||1));let a=new Date(y,mo-1,1),b=new Date(y,mo-1+n-1,1);let fmt=d=>d.toLocaleDateString('gu-IN',{month:'long',year:'numeric'});return n===1?fmt(a):fmt(a)+' થી '+fmt(b)}
 function receipt(id){let m=members.find(x=>x.id===id);if(!m)return;let ps=(m.payments||[]).slice().sort((a,b)=>new Date(a.date)-new Date(b.date));let total=ps.reduce((a,p)=>a+Number(p.amount||0),0);let mk=new Set();ps.forEach(p=>{let [y,mo]=(p.feeMonth||new Date(p.date).toISOString().slice(0,7)).split('-').map(Number);for(let i=0;i<Number(p.months||1);i++){let d=new Date(y,mo-1+i,1);mk.add(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'));}});let rows=ps.map((p,i)=>`<tr><td>${i+1}</td><td>${monthRange(p.feeMonth,p.months)}</td><td>${guDate(p.date)}</td><td>${money(p.amount)}</td><td>${esc(p.method||'—')}</td></tr>`).join('');let w=window.open('','_blank');if(!w){alert('રસીદ ખોલવા માટે બ્રાઉઝરમાં પોપ-અપ મંજૂર કરો.');return;}w.document.write(`<!doctype html><html lang="gu"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BAJRANG GYM – સભ્ય ખાતું</title><style>body{font-family:Arial,sans-serif;padding:20px;color:#171717}.head{text-align:center;border-bottom:3px solid #d9ad4b;padding-bottom:12px}table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px}th,td{border:1px solid #ccc;padding:8px;text-align:left}th{background:#f7f4ec}.sum{display:flex;gap:20px;flex-wrap:wrap;margin:15px 0}.sum b{font-size:18px}.print{padding:10px 18px;background:#d9ad4b;border:0;border-radius:8px}@media print{.print{display:none}body{padding:0}}</style><div class="head"><h2>BAJRANG GYM</h2><p>FITNESS • STRENGTH • DISCIPLINE</p><p>Shiv Shakti Arcade, Kadi-Detroj Rd, Detroj, Gujarat 382120</p></div><h3>સભ્યની સંપૂર્ણ ફી ખાતાવહી / રસીદ</h3><p><b>સભ્યનું નામ:</b> ${esc(m.name)}<br><b>મોબાઇલ નંબર:</b> ${esc(m.phone)}<br><b>મેમ્બરશિપ પ્લાન:</b> ${esc(m.plan||'—')}<br><b>નોંધણી તારીખ:</b> ${m.joined?guDate(m.joined):'—'}</p><div class="sum"><div>કુલ ચૂકવેલી ફી<br><b>${money(total)}</b></div><div>ચૂકવેલા અલગ મહિના<br><b>${mk.size} મહિના</b></div><div>કુલ ચુકવણીઓ<br><b>${ps.length}</b></div></div><h3>દરેક ચુકવણીની વિગત</h3><table><thead><tr><th>ક્રમ</th><th>કયા મહિના માટે</th><th>ફી મળ્યાની તારીખ અને વાર</th><th>રકમ</th><th>પદ્ધતિ</th></tr></thead><tbody>${rows||'<tr><td colspan="5">હજુ કોઈ ચુકવણી નોંધાઈ નથી.</td></tr>'}</tbody></table><p><b>હાલની ડ્યુ સ્થિતિ:</b> ${dueInfo(m).days<0?'મુદત વીતી ગઈ – '+Math.abs(dueInfo(m).days)+' દિવસ બાકી':dueInfo(m).days===0?'આજે ડ્યુ':'આગામી ડ્યુ તારીખ '+dueInfo(m).date.toLocaleDateString('gu-IN')}</p><p>આભાર! – BAJRANG GYM</p><button class="print" onclick="window.print()">પ્રિન્ટ / Save PDF</button></html>`);w.document.close()}
