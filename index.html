@@ -94,18 +94,26 @@ document.getElementById('save').onclick=()=>{
  let paid=document.getElementById('paid').value==='yes',method=document.getElementById('method').value;
  if(method==='UPI'&&paid){let url='upi://pay?pa='+encodeURIComponent(settings.upi)+'&pn='+encodeURIComponent(settings.gymName)+'&am='+amount+'&cu=INR&tn='+encodeURIComponent(name+' - '+plan);location.href=url;
  if(!confirm('UPI એપમાં ચુકવણી પૂર્ણ કરી? હા દબાવો તો જ રેકોર્ડમાં ફી મળ્યાનું નોંધાશે.'))paid=false;}
- let start=new Date(),received=new Date((document.getElementById('receivedDate').value||new Date().toISOString().slice(0,10))+'T12:00:00'),feeMonth=document.getElementById('feeMonth').value||new Date().toISOString().slice(0,7),due=new Date(feeMonth+'-01T12:00:00');due.setMonth(due.getMonth()+Number(months));
+ let start=new Date(),received=new Date((document.getElementById('receivedDate').value||new Date().toISOString().slice(0,10))+'T12:00:00'),feeMonth=document.getElementById('feeMonth').value||new Date().toISOString().slice(0,7),due=calculateDueDate(received,Number(months));
  members.unshift({id:Date.now(),memberNo:(settings.memberPrefix||'BG-')+String(Date.now()).slice(-6),name,phone,plan,months:Number(months),amount:Number(amount),method,paid,joined:start.toISOString(),due:due.toISOString(),payments:paid?[{date:received.toISOString(),feeMonth,months:Number(months),amount:Number(amount),method}]:[]});
  persist();['name','phone'].forEach(id=>document.getElementById(id).value='');document.getElementById('paid').value='yes';if(window.innerWidth<700){document.getElementById('mainMenu').classList.add('collapsed');document.getElementById('menuToggle').setAttribute('aria-expanded','false')}
 document.getElementById('receivedDate').value=new Date().toISOString().slice(0,10);document.getElementById('feeMonth').value=new Date().toISOString().slice(0,7);tab('members');
 };
+// Due date rule: payment date + plan duration (calendar months), then one extra day.
+// Example: payment received 7 Dec 2026 for a monthly plan => due 8 Jan 2027.
+function calculateDueDate(paymentDate,months){
+ let d=new Date(paymentDate);d.setHours(12,0,0,0);
+ let originalDay=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+Number(months||1));
+ let lastDay=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
+ d.setDate(Math.min(originalDay,lastDay));d.setDate(d.getDate()+1);return d;
+}
 function dueInfo(m){
  let base=null, months=Number(m.months||1);
  let ps=(m.payments||[]).slice().sort((a,b)=>new Date(b.date)-new Date(a.date));
- if(ps.length){let p=ps[0],fm=p.feeMonth||new Date(p.date).toISOString().slice(0,7);let [y,mo]=fm.split('-').map(Number);base=new Date(y,mo-1+Number(p.months||months),1,12);}
+ if(ps.length){let p=ps[0];base=calculateDueDate(p.date,Number(p.months||months));}
  else if(m.due){base=new Date(m.due);}
- else {let fm=(m.feeMonth||new Date(m.joined||Date.now()).toISOString().slice(0,7));let [y,mo]=fm.split('-').map(Number);base=new Date(y,mo-1,1,12);}
- if(!base||isNaN(base.getTime()))base=new Date();
+ else {base=calculateDueDate(m.joined||new Date(),months);}
+ if(!base||isNaN(base.getTime()))base=calculateDueDate(m.joined||new Date(),months);
  let today=new Date();today.setHours(0,0,0,0);let due=new Date(base);due.setHours(0,0,0,0);let days=Math.ceil((due-today)/86400000);
  return {date:due,days};
 }
@@ -142,7 +150,7 @@ function renderLedger(selectedId){
  <div class="item"><h3>દરેક મહિનાની અલગ વિગત</h3>${monthly.length?monthly.map((x,i)=>`<div class="ledger-month"><span>${i+1}. ${x.month}<br><small>મળ્યાની તારીખ: ${x.date} • ${esc(x.method)}</small></span><b>${money(x.amount)}</b></div>`).join(''):'<p class="muted">માસિક રેકોર્ડ ઉપલબ્ધ નથી.</p>'}</div>`;
 }
 document.getElementById('ledgerSearch').addEventListener('input',()=>renderLedger());
-function collect(id){let m=members.find(x=>x.id===id);if(!m)return;let pin=prompt('એડમિન PIN દાખલ કરો');if(pin!==(localStorage.getItem(PINKEY)||'1234'))return alert('ખોટો PIN');let method=prompt('ચુકવણી Cash કે UPI?',m.method||'Cash');if(!method)return;let received=prompt('ફી મળ્યાની તારીખ (YYYY-MM-DD)',new Date().toISOString().slice(0,10));if(!received)return;if(!/^\d{4}-\d{2}-\d{2}$/.test(received))return alert('તારીખ YYYY-MM-DD માં નાખો');let feeMonth=prompt('ફી કયા મહિનાથી? (YYYY-MM)',new Date().toISOString().slice(0,7));if(!feeMonth||!/^\d{4}-\d{2}$/.test(feeMonth))return alert('મહિનો YYYY-MM માં નાખો');m.paid=true;m.method=method;m.payments=m.payments||[];m.payments.push({date:new Date(received+'T12:00:00').toISOString(),feeMonth,months:Number(m.months||1),amount:m.amount,method});let [yy,mm]=feeMonth.split('-').map(Number);m.due=new Date(yy,mm-1+Number(m.months||1),1,12).toISOString();persist()}
+function collect(id){let m=members.find(x=>x.id===id);if(!m)return;let pin=prompt('એડમિન PIN દાખલ કરો');if(pin!==(localStorage.getItem(PINKEY)||'1234'))return alert('ખોટો PIN');let method=prompt('ચુકવણી Cash કે UPI?',m.method||'Cash');if(!method)return;let received=prompt('ફી મળ્યાની તારીખ (YYYY-MM-DD)',new Date().toISOString().slice(0,10));if(!received)return;if(!/^\d{4}-\d{2}-\d{2}$/.test(received))return alert('તારીખ YYYY-MM-DD માં નાખો');let feeMonth=prompt('ફી કયા મહિનાથી? (YYYY-MM)',new Date().toISOString().slice(0,7));if(!feeMonth||!/^\d{4}-\d{2}$/.test(feeMonth))return alert('મહિનો YYYY-MM માં નાખો');m.paid=true;m.method=method;m.payments=m.payments||[];m.payments.push({date:new Date(received+'T12:00:00').toISOString(),feeMonth,months:Number(m.months||1),amount:m.amount,method});m.due=calculateDueDate(new Date(received+'T12:00:00'),Number(m.months||1)).toISOString();persist()}
 function editMember(id){
  let m=members.find(x=>x.id===id);if(!m)return;
  let pin=prompt('સભ્યની વિગતો બદલવા એડમિન PIN દાખલ કરો');if(pin!==(localStorage.getItem(PINKEY)||'1234'))return alert('ખોટો PIN');
