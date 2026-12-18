@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="gu">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171717"><title>BAJRANG GYM</title>
+<style>
+:root{--gold:#d9ad4b;--bg:#f3f4f6;--ink:#171717;--muted:#6b7280}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Noto Sans Gujarati",sans-serif;color:var(--ink)}
+header{background:#171717;color:white;padding:22px 16px;text-align:center;border-bottom:4px solid var(--gold)}
+header h1{margin:0;color:var(--gold);letter-spacing:2px;font-size:26px}header p{margin:5px 0 0;font-size:12px;color:#ddd}
+main{max-width:760px;margin:auto;padding:14px}.tabs{display:flex;gap:7px;overflow:auto;margin-bottom:12px}
+button,.tab{border:0;border-radius:10px;padding:11px 14px;font-weight:650;background:#252525;color:white;cursor:pointer}
+.tab{white-space:nowrap;background:#ddd;color:#222}.tab.active{background:var(--gold);color:#171717}
+.card{background:white;border-radius:15px;padding:16px;margin:12px 0;box-shadow:0 2px 12px #0000000c}
+h2{font-size:18px;margin:0 0 13px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#f7f4ec;padding:12px;border-radius:12px}.stat b{display:block;font-size:21px;margin-top:4px}
+label{display:block;font-size:13px;font-weight:650;margin:10px 0 5px}
+input,select{width:100%;padding:12px;border:1px solid #d1d5db;border-radius:9px;font:inherit;background:white}
+button.primary{background:var(--gold);color:#171717;width:100%;margin-top:12px}
+button.secondary{background:#333;margin:4px 3px 4px 0}button.danger{background:#a52a2a}
+small,.muted{color:var(--muted)}.plan{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #eee}
+.item{border:1px solid #e5e7eb;padding:12px;border-radius:11px;margin:9px 0}
+.item strong{display:block}.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.hidden{display:none!important}.gold{color:#9a701c}.receipt{border:1px dashed #777;padding:15px;border-radius:10px;background:#fff}
+footer{text-align:center;padding:18px;color:#666;font-size:12px}
+@media print{header,.tabs,.no-print,footer{display:none!important}body{background:white}.card{box-shadow:none}}
+</style>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#171717">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="./icons/icon-192.png">
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
+</script>
+\n</head>
+<body>
+<header><h1>BAJRANG GYM</h1><p>FITNESS • STRENGTH • DISCIPLINE</p><p>Shiv Shakti Arcade, Kadi-Detroj Rd, Detroj, Gujarat 382120</p></header>
+<main>
+<div class="tabs no-print">
+<button class="tab active" data-tab="home">ડેશબોર્ડ</button><button class="tab" data-tab="add">સભ્ય ઉમેરો</button>
+<button class="tab" data-tab="members">સભ્યો / ફી</button><button class="tab" data-tab="backup">સેટિંગ્સ</button>
+</div>
+<section id="home">
+<div class="card"><h2>જિમનો હિસાબ</h2><div class="grid">
+<div class="stat">કુલ સભ્યો<b id="count">0</b></div><div class="stat">કુલ વસૂલાત<b id="total">₹0</b></div>
+<div class="stat">આ મહિને મળેલી ફી<b id="monthTotal">₹0</b></div><div class="stat">ફી બાકી સભ્યો<b id="due">0</b></div>
+</div></div>
+<div class="card"><h2>મેમ્બરશિપ પ્લાન</h2>
+<div class="plan"><span>માસિક – 1 મહિનો</span><b>₹1,000</b></div>
+<div class="plan"><span>ત્રિમાસિક – 3 મહિના</span><b>₹2,500</b></div>
+<div class="plan"><span>અર્ધવાર્ષિક – 6 મહિના</span><b>₹4,500</b></div>
+<div class="plan"><span>વાર્ષિક – 12 મહિના</span><b>₹8,000</b></div></div>
+<div class="card"><h2>તાજેતરની ચુકવણીઓ</h2><div id="recent" class="muted">હજુ કોઈ ચુકવણી નથી.</div></div>
+</section>
+<section id="add" class="hidden"><div class="card"><h2>નવો સભ્ય ઉમેરો</h2>
+<label>સભ્યનું નામ</label><input id="name" placeholder="પૂરું નામ">
+<label>મોબાઇલ નંબર</label><input id="phone" inputmode="numeric" maxlength="10" placeholder="10 અંકનો નંબર">
+<label>મેમ્બરશિપ પ્લાન</label><select id="plan"><option value="1000|માસિક પ્લાન|1">માસિક – ₹1,000</option><option value="2500|ત્રિમાસિક પ્લાન|3">ત્રિમાસિક – ₹2,500</option><option value="4500|અર્ધવાર્ષિક પ્લાન|6">અર્ધવાર્ષિક – ₹4,500</option><option value="8000|વાર્ષિક પ્લાન|12">વાર્ષિક – ₹8,000</option></select>
+<label>ચુકવણી પદ્ધતિ</label><select id="method"><option>UPI</option><option>Cash</option></select>
+<label>ચુકવણીની સ્થિતિ</label><select id="paid"><option value="yes">ફી મળી ગઈ</option><option value="no">ફી બાકી</option></select>
+<button class="primary" id="save">સભ્ય સાચવો</button><p class="muted">UPI પસંદ કરવાથી પેમેન્ટ એપ ખુલશે. ચુકવણી થયા પછી જ અહીં “ફી મળી ગઈ” પસંદ કરો. આ એપ પેમેન્ટ આપમેળે ચકાસતી નથી.</p>
+</div></section>
+<section id="members" class="hidden"><div class="card"><h2>સભ્યો અને ફી રેકોર્ડ</h2><input id="search" placeholder="નામ અથવા મોબાઇલથી શોધો"><div id="list"></div></div></section>
+<section id="backup" class="hidden"><div class="card"><h2>સેટિંગ્સ અને બેકઅપ</h2>
+<label>એડમિન PIN બદલો (ડિફોલ્ટ 1234)</label><input id="newpin" inputmode="numeric" maxlength="8" placeholder="નવો PIN">
+<button class="secondary" id="setpin">PIN સાચવો</button>
+<p class="muted">ડેટા આ મોબાઇલના આ બ્રાઉઝરમાં જ રહે છે. એપ/બ્રાઉઝર ડેટા સાફ થાય અથવા મોબાઇલ બદલાય તો ડેટા ગુમાઈ શકે છે. નિયમિત બેકઅપ ડાઉનલોડ કરો.</p>
+<button class="secondary" id="export">બેકઅપ ડાઉનલોડ (JSON)</button>
+<label>બેકઅપ પાછો લાવો</label><input type="file" id="restore" accept=".json,application/json">
+<button class="secondary" id="csv">સભ્યોની Excel માટે CSV યાદી</button>
+<p><b>UPI ID:</b> amitthakor8498-1@okicici</p>
+</div></section>
+</main><footer>BAJRANG GYM • Local single-device fee register</footer>
+<script>
+const KEY='bajrangGymMembersV1', PINKEY='bajrangGymPin';
+let members=JSON.parse(localStorage.getItem(KEY)||'[]');
+const money=n=>'₹'+Number(n||0).toLocaleString('en-IN');
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function persist(){localStorage.setItem(KEY,JSON.stringify(members));render()}
+function tab(t){document.querySelectorAll('section').forEach(x=>x.classList.add('hidden'));document.getElementById(t).classList.remove('hidden');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===t));render()}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+document.getElementById('save').onclick=()=>{
+ let name=document.getElementById('name').value.trim(),phone=document.getElementById('phone').value.trim();
+ if(!name||!/^\d{10}$/.test(phone)){alert('નામ અને સાચો 10 અંકનો મોબાઇલ નંબર દાખલ કરો.');return}
+ let [amount,plan,months]=document.getElementById('plan').value.split('|');
+ let paid=document.getElementById('paid').value==='yes',method=document.getElementById('method').value;
+ if(method==='UPI'&&paid){let url='upi://pay?pa=amitthakor8498-1@okicici&pn=BAJRANG%20GYM&am='+amount+'&cu=INR&tn='+encodeURIComponent(name+' - '+plan);location.href=url;
+ if(!confirm('UPI એપમાં ચુકવણી પૂર્ણ કરી? હા દબાવો તો જ રેકોર્ડમાં ફી મળ્યાનું નોંધાશે.'))paid=false;}
+ let start=new Date(),due=new Date(start);due.setMonth(due.getMonth()+Number(months));
+ members.unshift({id:Date.now(),name,phone,plan,months:Number(months),amount:Number(amount),method,paid,joined:start.toISOString(),due:due.toISOString(),payments:paid?[{date:start.toISOString(),amount:Number(amount),method}]:[]});
+ persist();['name','phone'].forEach(id=>document.getElementById(id).value='');document.getElementById('paid').value='yes';tab('members');
+};
+function render(){
+ let paid=members.flatMap(m=>m.payments||[]),now=new Date(),monthSum=paid.filter(p=>{let d=new Date(p.date);return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear()}).reduce((a,p)=>a+p.amount,0);
+ document.getElementById('count').textContent=members.length;document.getElementById('total').textContent=money(paid.reduce((a,p)=>a+p.amount,0));document.getElementById('monthTotal').textContent=money(monthSum);document.getElementById('due').textContent=members.filter(m=>!m.paid).length;
+ document.getElementById('recent').innerHTML=paid.length?paid.slice(-5).reverse().map(p=>`<div class="plan"><span>${new Date(p.date).toLocaleDateString('en-IN')} • ${esc(p.method)}</span><b>${money(p.amount)}</b></div>`).join(''):'હજુ કોઈ ચુકવણી નથી.';
+ let q=(document.getElementById('search')?.value||'').toLowerCase();
+ document.getElementById('list').innerHTML=members.filter(m=>(m.name+' '+m.phone).toLowerCase().includes(q)).map(m=>`<div class="item"><strong>${esc(m.name)} <span class="gold">${money(m.amount)}</span></strong><small>${esc(m.phone)} • ${esc(m.plan)} • ${m.paid?'ફી મળી':'ફી બાકી'}</small><div class="actions"><button class="secondary" onclick="receipt(${m.id})">રસીદ</button>${m.paid?'':`<button class="secondary" onclick="collect(${m.id})">ફી મળી</button>`}<button class="secondary danger" onclick="removeMember(${m.id})">ડિલીટ</button></div></div>`).join('')||'<p class="muted">કોઈ સભ્ય મળ્યો નથી.</p>';
+}
+document.getElementById('search').addEventListener('input',render);
+function collect(id){let m=members.find(x=>x.id===id);if(!m)return;let pin=prompt('એડમિન PIN દાખલ કરો');if(pin!==(localStorage.getItem(PINKEY)||'1234'))return alert('ખોટો PIN');let method=prompt('ચુકવણી Cash કે UPI?',m.method||'Cash');if(!method)return;m.paid=true;m.method=method;m.payments=m.payments||[];m.payments.push({date:new Date().toISOString(),amount:m.amount,method});persist()}
+function removeMember(id){let pin=prompt('ડિલીટ કરવા એડમિન PIN દાખલ કરો');if(pin!==(localStorage.getItem(PINKEY)||'1234'))return alert('ખોટો PIN');if(confirm('આ સભ્યનો રેકોર્ડ ડિલીટ કરવો છે?')){members=members.filter(m=>m.id!==id);persist()}}
+function receipt(id){let m=members.find(x=>x.id===id);if(!m)return;let w=window.open('','_blank');w.document.write(`<html><meta charset="utf-8"><title>BAJRANG GYM Receipt</title><body style="font-family:Arial;padding:25px"><div class="receipt"><h2 style="color:#a87919">BAJRANG GYM</h2><p>Shiv Shakti Arcade, Kadi-Detroj Rd, Detroj, Gujarat 382120</p><hr><h3>ફી રસીદ</h3><p>સભ્ય: ${esc(m.name)}</p><p>મોબાઇલ: ${esc(m.phone)}</p><p>પ્લાન: ${esc(m.plan)}</p><p>રકમ: ${money(m.amount)}</p><p>પેમેન્ટ: ${m.paid?'મળ્યું':'બાકી'} (${esc(m.method)})</p><p>તારીખ: ${new Date(m.joined).toLocaleDateString('en-IN')}</p><p>આભાર!</p></div><button onclick="print()">Print / Save PDF</button></body></html>`);w.document.close()}
+document.getElementById('setpin').onclick=()=>{let p=document.getElementById('newpin').value;if(!/^\d{4,8}$/.test(p))return alert('4 થી 8 અંકનો PIN નાખો');localStorage.setItem(PINKEY,p);document.getElementById('newpin').value='';alert('PIN બદલાયો')};
+document.getElementById('export').onclick=()=>download('bajrang-gym-backup.json',JSON.stringify({members,pin:localStorage.getItem(PINKEY)||'1234'},null,2),'application/json');
+function download(name,data,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+document.getElementById('restore').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.members))throw 0;if(!confirm('હાલનો ડેટા બદલીને બેકઅપ લાવવો?'))return;members=x.members;localStorage.setItem(PINKEY,x.pin||'1234');persist();alert('બેકઅપ રિસ્ટોર થયો')}catch{alert('ખોટી બેકઅપ ફાઇલ')}};r.readAsText(f)};
+document.getElementById('csv').onclick=()=>{let rows=[['Name','Phone','Plan','Amount','Payment method','Paid','Joined'],...members.map(m=>[m.name,m.phone,m.plan,m.amount,m.method,m.paid?'Yes':'No',new Date(m.joined).toLocaleDateString('en-IN')])];download('bajrang-gym-members.csv','\ufeff'+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv;charset=utf-8')};
+render();
+</script></body></html>
