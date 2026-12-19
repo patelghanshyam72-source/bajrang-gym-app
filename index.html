@@ -74,26 +74,7 @@ small,.muted{color:var(--muted)}.plan{display:flex;justify-content:space-between
 <hr><h3>ડેટા બેકઅપ અને રિસ્ટોર</h3><p class="muted">સભ્યોનો ડેટા આ મોબાઇલના આ બ્રાઉઝરમાં જ રહે છે. એપ/બ્રાઉઝર ડેટા સાફ થાય અથવા મોબાઇલ બદલાય તો ડેટા ગુમાઈ શકે છે. નિયમિત બેકઅપ ડાઉનલોડ કરો. બેકઅપમાં સભ્યો, ચુકવણી રેકોર્ડ, PIN અને સેટિંગ્સ સામેલ છે.</p><button class="secondary" id="export">બેકઅપ ડાઉનલોડ (JSON)</button><label>બેકઅપ પાછો લાવો</label><input type="file" id="restore" accept=".json,application/json"><button class="secondary" id="csv">સભ્યોની Excel માટે CSV યાદી</button><p><b>હાલની UPI ID:</b> <span id="upiDisplay">amitthakor8498-1@okicici</span></p>
 </div></section>
 </main><footer>BAJRANG GYM • Local single-device fee register</footer>
-<script>
-// Independent navigation fallback: keeps every main section accessible even if another app script fails.
-(function(){
- function openSection(id){
-  var target=document.getElementById(id);
-  if(!target || !target.matches('section')) return;
-  document.querySelectorAll('main > section').forEach(function(sec){sec.classList.add('hidden');});
-  target.classList.remove('hidden');
-  document.querySelectorAll('#mainMenu .tab').forEach(function(btn){btn.classList.toggle('active',btn.getAttribute('data-tab')===id);});
-  if(window.innerWidth<700){var menu=document.getElementById('mainMenu'),toggle=document.getElementById('menuToggle');if(menu)menu.classList.add('collapsed');if(toggle)toggle.setAttribute('aria-expanded','false');}
-  try{if(typeof window.render==='function')window.render();}catch(err){console.error('Section refresh:',err);}
- }
- document.addEventListener('click',function(ev){
-  var btn=ev.target.closest('#mainMenu [data-tab]');
-  if(btn){ev.preventDefault();ev.stopImmediatePropagation();openSection(btn.getAttribute('data-tab'));return;}
-  var toggle=ev.target.closest('#menuToggle');
-  if(toggle){ev.preventDefault();ev.stopImmediatePropagation();var menu=document.getElementById('mainMenu');if(menu){menu.classList.toggle('collapsed');toggle.setAttribute('aria-expanded',String(!menu.classList.contains('collapsed')));}}
- },true);
-})();
-</script>
+
 <script>
 
 // Language selector: Gujarati (default), English and Hindi. Preference is saved on this device.
