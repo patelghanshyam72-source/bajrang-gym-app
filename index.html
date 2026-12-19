@@ -73,8 +73,28 @@ small,.muted{color:var(--muted)}.plan{display:flex;justify-content:space-between
 <hr><h3>સુરક્ષા અને નોટિફિકેશન</h3><label>એડમિન PIN બદલો (ડિફોલ્ટ 1234)</label><input id="newpin" inputmode="numeric" maxlength="8" placeholder="નવો PIN"><button class="secondary" id="setpin">PIN સાચવો</button><button class="secondary" id="enableNotify">મોબાઇલ નોટિફિકેશન ચાલુ કરો</button><p id="notifyStatus" class="muted">રિમાઇન્ડર માટે નોટિફિકેશનની પરવાનગી આપો. સૂચના એપ/વેબસાઇટ ખોલેલી હોય ત્યારે ચકાસાશે.</p>
 <hr><h3>ડેટા બેકઅપ અને રિસ્ટોર</h3><p class="muted">સભ્યોનો ડેટા આ મોબાઇલના આ બ્રાઉઝરમાં જ રહે છે. એપ/બ્રાઉઝર ડેટા સાફ થાય અથવા મોબાઇલ બદલાય તો ડેટા ગુમાઈ શકે છે. નિયમિત બેકઅપ ડાઉનલોડ કરો. બેકઅપમાં સભ્યો, ચુકવણી રેકોર્ડ, PIN અને સેટિંગ્સ સામેલ છે.</p><button class="secondary" id="export">બેકઅપ ડાઉનલોડ (JSON)</button><label>બેકઅપ પાછો લાવો</label><input type="file" id="restore" accept=".json,application/json"><button class="secondary" id="csv">સભ્યોની Excel માટે CSV યાદી</button><p><b>હાલની UPI ID:</b> <span id="upiDisplay">amitthakor8498-1@okicici</span></p>
 </div></section>
+<script>
+// Reliable mobile navigation fallback. Delegation remains active even if another handler fails.
+(function(){
+ function openGymSection(id){
+  var target=document.getElementById(id);
+  if(!target || target.tagName.toLowerCase()!=='section') return;
+  document.querySelectorAll('main > section').forEach(function(sec){sec.classList.add('hidden');});
+  target.classList.remove('hidden');
+  document.querySelectorAll('#mainMenu [data-tab]').forEach(function(btn){btn.classList.toggle('active',btn.getAttribute('data-tab')===id);});
+  var menu=document.getElementById('mainMenu'),toggle=document.getElementById('menuToggle');
+  if(window.innerWidth<700 && menu && toggle){menu.classList.add('collapsed');toggle.setAttribute('aria-expanded','false');}
+  try{if(typeof window.render==='function')window.render();}catch(e){console.error(e);}
+ }
+ document.addEventListener('click',function(e){
+  var tabButton=e.target.closest && e.target.closest('#mainMenu [data-tab]');
+  if(tabButton){e.preventDefault();openGymSection(tabButton.getAttribute('data-tab'));return;}
+  var menuButton=e.target.closest && e.target.closest('#menuToggle');
+  if(menuButton){e.preventDefault();var menu=document.getElementById('mainMenu');if(menu){menu.classList.toggle('collapsed');menuButton.setAttribute('aria-expanded',String(!menu.classList.contains('collapsed')));}}
+ },true);
+})();
+</script>
 </main><footer>BAJRANG GYM • Local single-device fee register</footer>
-
 <script>
 
 // Language selector: Gujarati (default), English and Hindi. Preference is saved on this device.
@@ -134,15 +154,17 @@ function translateNode(node,lang){if(node.nodeType===Node.TEXT_NODE){if(!languag
 function applyLanguage(lang){lang=['gu','en','hi'].includes(lang)?lang:'gu';localStorage.setItem(LANGUAGE_KEY,lang);document.documentElement.lang=lang;document.querySelectorAll('body *').forEach(el=>{for(const n of el.childNodes)if(n.nodeType===Node.TEXT_NODE)translateNode(n,lang);translateNode(el,lang);});let picker=document.getElementById('languageSelect');if(picker)picker.value=lang;}
 const savedLanguage=localStorage.getItem(LANGUAGE_KEY)||'gu';
 
+function readStoredJSON(key,fallback){try{const raw=localStorage.getItem(key);if(!raw)return fallback;const value=JSON.parse(raw);return value==null?fallback:value;}catch(err){console.error('BAJRANG GYM: invalid saved data for '+key,err);return fallback;}}
 const KEY='bajrangGymMembersV1', PINKEY='bajrangGymPin';
-let members=JSON.parse(localStorage.getItem(KEY)||'[]');
+let members=readStoredJSON(KEY,[]);if(!Array.isArray(members))members=[];
 const SETTINGSKEY='bajrangGymSettingsV1';
 const ATTKEY='bajrangGymAttendanceV1', EXPKEY='bajrangGymExpensesV1';
-let attendance=JSON.parse(localStorage.getItem(ATTKEY)||'[]');
-let expenses=JSON.parse(localStorage.getItem(EXPKEY)||'[]');
+let attendance=readStoredJSON(ATTKEY,[]);if(!Array.isArray(attendance))attendance=[];
+let expenses=readStoredJSON(EXPKEY,[]);if(!Array.isArray(expenses))expenses=[];
 function saveOps(){localStorage.setItem(ATTKEY,JSON.stringify(attendance));localStorage.setItem(EXPKEY,JSON.stringify(expenses));}
 const DEFAULT_SETTINGS={gymName:'BAJRANG GYM',tagline:'FITNESS • STRENGTH • DISCIPLINE',address:'Shiv Shakti Arcade, Kadi-Detroj Rd, Detroj, Gujarat 382120',gymPhone:'8155809850',upi:'amitthakor8498-1@okicici',memberPrefix:'BG-',reminderDays:7,plans:[{name:'માસિક પ્લાન',label:'માસિક',amount:1000,months:1},{name:'ત્રિમાસિક પ્લાન',label:'ત્રિમાસિક',amount:2500,months:3},{name:'અર્ધવાર્ષિક પ્લાન',label:'અર્ધવાર્ષિક',amount:4500,months:6},{name:'વાર્ષિક પ્લાન',label:'વાર્ષિક',amount:8000,months:12}]};
-let settings={...DEFAULT_SETTINGS,...JSON.parse(localStorage.getItem(SETTINGSKEY)||'{}')};
+let storedSettings=readStoredJSON(SETTINGSKEY,{});if(typeof storedSettings!=='object'||Array.isArray(storedSettings))storedSettings={};
+let settings={...DEFAULT_SETTINGS,...storedSettings};
 if(!/^\d{10}$/.test(String(settings.gymPhone||''))){settings.gymPhone=DEFAULT_SETTINGS.gymPhone;localStorage.setItem(SETTINGSKEY,JSON.stringify(settings));}
 settings.plans=Array.isArray(settings.plans)&&settings.plans.length===4?settings.plans:DEFAULT_SETTINGS.plans.map(x=>({...x}));
 const money=n=>'₹'+Number(n||0).toLocaleString('en-IN');
