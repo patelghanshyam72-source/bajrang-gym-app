@@ -68,12 +68,115 @@ body.firebase-locked>header,body.firebase-locked>main{display:none!important}
 #firebaseGate .err{color:#ff9b8f;min-height:20px;text-align:center;margin-top:10px}
 #cloudAccountBar{display:flex;justify-content:flex-end;gap:10px;align-items:center;padding:8px 14px;color:#d9ad4b;font-size:13px}
 #cloudAccountBar button{background:#24201a;color:#f1d18a;border:1px solid #8e7136;border-radius:8px;padding:7px 12px}
+
+/* Reference-matched BAJRANG GYM mobile app shell */
+:root{--gold:#efc64f;--gold-hi:#ffe18a;--bg:#050505;--panel:#111;--line:#3d3526}
+html,body{background:#050505!important;color:#f6f1e6}
+body{padding-bottom:82px;background:radial-gradient(ellipse at 50% 0%,#211b0d 0,#080808 46%,#030303 100%)!important}
+header{padding:22px 14px 18px!important;background:linear-gradient(160deg,#080808,#211a0b 62%,#050505)!important;border-bottom:2px solid var(--gold)!important}
+header:before{content:"✦";font-size:28px;color:var(--gold-hi);display:block;text-shadow:0 0 18px #e7b83d88}
+header h1{font-size:29px!important;letter-spacing:3px!important;color:var(--gold-hi)!important}
+header p{font-size:13px!important;line-height:1.5}
+main{max-width:720px!important;padding:12px 12px 24px!important}
+.language-bar,.menu-head{background:#141414!important;border:1px solid #3a3324!important;border-radius:16px!important;color:#f6d77c!important}
+.language-bar{margin-bottom:10px!important}
+.menu-head{padding:12px 14px!important}
+.menu-head b{font-size:17px;color:#f2d47c}
+.menu-toggle{min-width:118px!important;border-radius:13px!important;font-size:17px!important}
+#mainMenu.tabs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px!important;padding:0!important;margin:10px 0 14px!important;background:transparent!important;border:0!important}
+#mainMenu.tabs.collapsed{display:none!important}
+#mainMenu .tab{min-height:83px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:9px 5px!important;white-space:normal!important;text-align:center;background:linear-gradient(145deg,#171717,#090909)!important;border:1px solid #514326!important;border-radius:15px!important;color:#f3e9ce!important;box-shadow:0 4px 12px #0008;font-size:13px!important;line-height:1.3}
+#mainMenu .tab:before{display:block;font-size:27px;line-height:1;color:var(--gold);text-shadow:0 0 12px #e6bb4c55}
+#mainMenu .tab[data-tab="home"]:before{content:"⌂"}
+#mainMenu .tab[data-tab="add"]:before{content:"♟＋"}
+#mainMenu .tab[data-tab="members"]:before{content:"♟♟"}
+#mainMenu .tab[data-tab="ledger"]:before{content:"₹"}
+#mainMenu .tab[data-tab="calendar"]:before{content:"▣"}
+#mainMenu .tab[data-tab="attendance"]:before{content:"✓"}
+#mainMenu .tab[data-tab="expenses"]:before{content:"▤"}
+#mainMenu .tab[data-tab="reports"]:before{content:"▥"}
+#mainMenu .tab[data-tab="backup"]:before{content:"⚙"}
+#mainMenu .tab.active{background:linear-gradient(145deg,#3b2d10,#17130a)!important;border-color:#f1cb60!important;color:#ffe18a!important}
+.card{background:linear-gradient(155deg,#171717,#0c0c0c)!important;border:1px solid #403722!important;border-radius:17px!important;box-shadow:0 7px 22px #0008!important}
+h2{color:#f6d77c!important;border-bottom:1px solid #493b1e!important}
+.stat{background:linear-gradient(145deg,#211d13,#101010)!important;border:1px solid #554522!important;border-radius:14px!important;color:#e9e1cf!important}
+.stat b{color:#ffdf82!important}
+.item{background:#111!important;border:1px solid #4a3c21!important;color:#eee!important}
+.item strong{color:#f5d77c!important}
+input,select,textarea{background:#090909!important;color:#f6f1e6!important;border:1px solid #5a4a2b!important}
+button.primary,.menu-toggle{background:linear-gradient(135deg,#ffe18a,#d2a12f)!important;color:#17120a!important;border:1px solid #ffebad!important}
+button.secondary{background:#242424!important;color:#f5dda0!important}
+.bottom-nav{display:none}
+@media(max-width:700px){
+  body{padding-bottom:82px!important}
+  #mainMenu.tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .bottom-nav{position:fixed;z-index:9000;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0;padding:7px 3px calc(7px + env(safe-area-inset-bottom));background:#080808f5;border-top:1px solid #6b5526;box-shadow:0 -5px 18px #000b}
+  .bottom-nav .tab{background:transparent!important;border:0!important;border-radius:8px!important;padding:3px 1px!important;min-height:51px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#c9c2b2!important;font-size:10px!important;line-height:1.2}
+  .bottom-nav .nav-ico{font-size:21px;line-height:1.2;color:#b8b2a5}
+  .bottom-nav .nav-en{display:none}
+  .bottom-nav .tab.active{background:transparent!important;color:#ffdf82!important;box-shadow:none!important}
+  .bottom-nav .tab.active .nav-ico{color:#ffcf4e;text-shadow:0 0 12px #e7b83d}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(min-width:701px){
+  #mainMenu.tabs{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+/* BAJRANG GYM: three-column gold icon main menu on phones and desktop */
+#mainMenu.tabs{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+#mainMenu .tab{min-width:0!important;min-height:82px!important;padding:8px 3px!important;font-size:clamp(10px,2.8vw,13px)!important;overflow-wrap:anywhere}
+#mainMenu .tab:before{font-size:25px!important;color:#f2c94c!important;text-shadow:0 0 10px #e6bb4c66!important}
+@media(max-width:380px){#mainMenu .tab{min-height:76px!important;font-size:10px!important}#mainMenu .tab:before{font-size:22px!important}}
+@media print{.bottom-nav{display:none!important}body{padding-bottom:0!important}}
+
+/* Added supplied brand artwork and gym background */
+body{
+  background-image:
+    linear-gradient(180deg,rgba(5,5,5,.88),rgba(5,5,5,.94)),
+    url("assets/gym-background.png") !important;
+  background-position:center top;
+  background-size:cover;
+  background-attachment:fixed;
+  background-repeat:no-repeat;
+}
+header{
+  background:
+    linear-gradient(180deg,rgba(4,4,4,.72),rgba(8,8,8,.91)),
+    url("assets/gym-background.png") center 42%/cover no-repeat !important;
+}
+.gym-brand-logo{
+  display:block;
+  width:min(190px,54vw);
+  max-height:150px;
+  object-fit:contain;
+  margin:0 auto 10px;
+  border-radius:12px;
+  filter:drop-shadow(0 5px 14px #000);
+}
+#firebaseGate .login-brand-logo{
+  display:block;
+  width:min(190px,65%);
+  max-height:150px;
+  object-fit:contain;
+  margin:0 auto 16px;
+  border-radius:12px;
+}
+#firebaseGate{
+  background:
+    linear-gradient(180deg,rgba(5,5,5,.87),rgba(5,5,5,.96)),
+    url("assets/gym-background.png") center/cover no-repeat !important;
+}
+@media(max-width:480px){
+  #mainMenu.tabs{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  #mainMenu .tab{min-height:88px;font-size:12px!important;padding:8px 3px!important}
+  #mainMenu .tab:before{font-size:25px}
+}
+
 </style>
 </style></head>
 <body class="firebase-locked">
-<div id="firebaseGate"><div class="login-card"><h1>BAJRANG GYM</h1><p>સુરક્ષિત સભ્ય વ્યવસ્થાપન લોગિન</p><form id="firebaseLoginForm"><label for="fbEmail">Email</label><input id="fbEmail" type="email" autocomplete="username" required placeholder="તમારું Email"><label for="fbPassword">Password</label><input id="fbPassword" type="password" autocomplete="current-password" required placeholder="પાસવર્ડ"><button type="submit" id="fbLoginBtn">લોગિન કરો</button><div class="err" id="fbLoginError"></div></form></div></div>
+<div id="firebaseGate"><div class="login-card"><img class="login-brand-logo" src="assets/bajrang-gym-logo.jpg" alt="BAJRANG GYM logo"><h1>BAJRANG GYM</h1><p>સુરક્ષિત સભ્ય વ્યવસ્થાપન લોગિન</p><form id="firebaseLoginForm"><label for="fbEmail">Email</label><input id="fbEmail" type="email" autocomplete="username" required placeholder="તમારું Email"><label for="fbPassword">Password</label><input id="fbPassword" type="password" autocomplete="current-password" required placeholder="પાસવર્ડ"><button type="submit" id="fbLoginBtn">લોગિન કરો</button><div class="err" id="fbLoginError"></div></form></div></div>
 <div id="cloudAccountBar" class="no-print" style="display:none"><span id="cloudUserLabel"></span><button type="button" id="fbLogoutBtn">Logout</button></div>
-<header><h1 id="gymTitle">BAJRANG GYM</h1><p id="gymTagline">FITNESS • STRENGTH • DISCIPLINE</p><p id="gymAddress">Shiv Shakti Arcade, Kadi-Detroj Rd, Detroj, Gujarat 382120</p><a class="gym-phone" id="gymPhoneDisplay" href="tel:8155809850">Contact Number: 8155809850</a></header>
+<header><img class="gym-brand-logo" src="assets/bajrang-gym-logo.jpg" alt="BAJRANG GYM logo"><h1 id="gymTitle">BAJRANG GYM</h1><p id="gymTagline">FITNESS • STRENGTH • DISCIPLINE</p><p id="gymAddress">Shiv Shakti Arcade, Kadi-Detroj Rd, Detroj, Gujarat 382120</p><a class="gym-phone" id="gymPhoneDisplay" href="tel:8155809850">Contact Number: 8155809850</a></header>
 <main>
 <div class="language-bar no-print"><label for="languageSelect">ભાષા પસંદ કરો / Select Language</label><select id="languageSelect" aria-label="Select language"><option value="gu">ગુજરાતી</option><option value="en">English</option><option value="hi">हिन्दी</option></select></div>
 <div class="menu-head no-print"><b>મુખ્ય મેનુ</b><button type="button" class="menu-toggle" id="menuToggle" aria-expanded="true">☰ મેનુ</button></div>
@@ -119,7 +222,16 @@ body.firebase-locked>header,body.firebase-locked>main{display:none!important}
 <hr><h3>સુરક્ષા અને નોટિફિકેશન</h3><label>એડમિન PIN બદલો (ડિફોલ્ટ 1234)</label><input id="newpin" inputmode="numeric" maxlength="8" placeholder="નવો PIN"><button class="secondary" id="setpin">PIN સાચવો</button><button class="secondary" id="enableNotify">મોબાઇલ નોટિફિકેશન ચાલુ કરો</button><p id="notifyStatus" class="muted">રિમાઇન્ડર માટે નોટિફિકેશનની પરવાનગી આપો. સૂચના એપ/વેબસાઇટ ખોલેલી હોય ત્યારે ચકાસાશે.</p>
 <hr><h3>ડેટા બેકઅપ અને રિસ્ટોર</h3><p class="muted">સભ્યોનો ડેટા આ મોબાઇલના આ બ્રાઉઝરમાં જ રહે છે. એપ/બ્રાઉઝર ડેટા સાફ થાય અથવા મોબાઇલ બદલાય તો ડેટા ગુમાઈ શકે છે. નિયમિત બેકઅપ ડાઉનલોડ કરો. બેકઅપમાં સભ્યો, ચુકવણી રેકોર્ડ, PIN અને સેટિંગ્સ સામેલ છે.</p><button class="secondary" id="export">બેકઅપ ડાઉનલોડ (JSON)</button><label>બેકઅપ પાછો લાવો</label><input type="file" id="restore" accept=".json,application/json"><button class="secondary" id="csv">સભ્યોની Excel માટે CSV યાદી</button><p><b>હાલની UPI ID:</b> <span id="upiDisplay">amitthakor8498-1@okicici</span></p>
 </div></section>
-</main><footer>BAJRANG GYM • Local single-device fee register</footer>
+</main>
+<nav class="bottom-nav no-print" id="bottomNav" aria-label="ઝડપી મેનુ">
+  <button class="tab active" data-tab="home"><span class="nav-ico">⌂</span><span class="nav-gu">હોમ</span><span class="nav-en">Home</span></button>
+  <button class="tab" data-tab="members"><span class="nav-ico">♟</span><span class="nav-gu">સભ્યો</span><span class="nav-en">Members</span></button>
+  <button class="tab" data-tab="add"><span class="nav-ico">＋</span><span class="nav-gu">ઉમેરો</span><span class="nav-en">Add</span></button>
+  <button class="tab" data-tab="reports"><span class="nav-ico">▥</span><span class="nav-gu">રિપોર્ટ</span><span class="nav-en">Reports</span></button>
+  <button class="tab" data-tab="backup"><span class="nav-ico">☰</span><span class="nav-gu">વધુ</span><span class="nav-en">More</span></button>
+</nav>
+
+<footer>BAJRANG GYM • Local single-device fee register</footer>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -289,7 +401,7 @@ function loadSettingsForm(){document.getElementById('cfgGymName').value=settings
 
 const guMonths=['જાન્યુઆરી','ફેબ્રુઆરી','માર્ચ','એપ્રિલ','મે','જૂન','જુલાઈ','ઓગસ્ટ','સપ્ટેમ્બર','ઓક્ટોબર','નવેમ્બર','ડિસેમ્બર'];const guDays=['રવિ','સોમ','મંગળ','બુધ','ગુરુ','શુક્ર','શનિ'];function weekday(d){return ['રવિવાર','સોમવાર','મંગળવાર','બુધવાર','ગુરુવાર','શુક્રવાર','શનિવાર'][new Date(d).getDay()]};function renderCalendar(){let y=Number(document.getElementById('calendarYear').value||new Date().getFullYear()),html='';for(let m=0;m<12;m++){let first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate(),cells='';for(let i=0;i<first;i++)cells+='<td></td>';for(let d=1;d<=days;d++){let dt=new Date(y,m,d),today=dt.toDateString()===new Date().toDateString();cells+=`<td class="${today?'today':''}" title="${weekday(dt)}">${d}</td>`;if((first+d)%7===0)cells+='</tr><tr>';}html+=`<div class="cal-month"><h3>${guMonths[m]} ${y}</h3><table class="cal-table"><thead><tr>${guDays.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody><tr>${cells}</tr></tbody></table></div>`;}document.getElementById('yearCalendar').innerHTML=html}
 function tab(t){document.querySelectorAll('section').forEach(x=>x.classList.add('hidden'));document.getElementById(t).classList.remove('hidden');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===t));render()}
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{tab(b.dataset.tab);if(window.innerWidth<700){document.getElementById('mainMenu').classList.add('collapsed');document.getElementById('menuToggle').setAttribute('aria-expanded','false')}});
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{tab(b.dataset.tab);});
 document.getElementById('menuToggle').onclick=()=>{let menu=document.getElementById('mainMenu');menu.classList.toggle('collapsed');document.getElementById('menuToggle').setAttribute('aria-expanded',String(!menu.classList.contains('collapsed')))};
 document.getElementById('save').onclick=()=>{
  let name=document.getElementById('name').value.trim(),phone=document.getElementById('phone').value.trim();
@@ -300,8 +412,7 @@ document.getElementById('save').onclick=()=>{
  if(!confirm('UPI એપમાં ચુકવણી પૂર્ણ કરી? હા દબાવો તો જ રેકોર્ડમાં ફી મળ્યાનું નોંધાશે.'))paid=false;}
  let start=new Date(),received=new Date((document.getElementById('receivedDate').value||new Date().toISOString().slice(0,10))+'T12:00:00'),feeMonth=document.getElementById('feeMonth').value||new Date().toISOString().slice(0,7),due=calculateDueDate(received,Number(months));
  members.unshift({id:Date.now(),memberNo:(settings.memberPrefix||'BG-')+String(Date.now()).slice(-6),name,phone,plan,months:Number(months),amount:Number(amount),method,paid,joined:start.toISOString(),due:due.toISOString(),payments:paid?[{date:received.toISOString(),feeMonth,months:Number(months),amount:Number(amount),method}]:[]});
- persist();['name','phone'].forEach(id=>document.getElementById(id).value='');document.getElementById('paid').value='yes';if(window.innerWidth<700){document.getElementById('mainMenu').classList.add('collapsed');document.getElementById('menuToggle').setAttribute('aria-expanded','false')}
-document.getElementById('receivedDate').value=new Date().toISOString().slice(0,10);document.getElementById('feeMonth').value=new Date().toISOString().slice(0,7);tab('members');
+ persist();['name','phone'].forEach(id=>document.getElementById(id).value='');document.getElementById('paid').value='yes';document.getElementById('receivedDate').value=new Date().toISOString().slice(0,10);document.getElementById('feeMonth').value=new Date().toISOString().slice(0,7);tab('members');
 };
 // Due date rule: payment date + plan duration (calendar months), with no extra day.
 // Example: payment received 7 Dec 2026 for a monthly plan => due 7 Jan 2027; overdue from 8 Jan.
@@ -502,7 +613,6 @@ document.getElementById('saveExpense').onclick=()=>{let date=document.getElement
 document.getElementById('attDate').addEventListener('change',refreshOperationalPanels);document.getElementById('attSearchDate').addEventListener('change',refreshOperationalPanels);document.getElementById('reportMonth').addEventListener('change',refreshOperationalPanels);
 document.getElementById('reportCsv').onclick=()=>{const month=document.getElementById('reportMonth').value||new Date().toISOString().slice(0,7),rows=reportRowsForMonth(month);download('bajrang-gym-report-'+month+'.csv','\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n'),'text/csv;charset=utf-8');};document.getElementById('reportPdf').onclick=printMonthlyReport;document.getElementById('memberExcel').onclick=downloadMemberExcel;
 
-if(window.innerWidth<700){document.getElementById('mainMenu').classList.add('collapsed');document.getElementById('menuToggle').setAttribute('aria-expanded','false')}
 document.getElementById('receivedDate').value=new Date().toISOString().slice(0,10);document.getElementById('feeMonth').value=new Date().toISOString().slice(0,7);
 document.getElementById('calendarYear').value=new Date().getFullYear();document.getElementById('attDate').value=new Date().toISOString().slice(0,10);document.getElementById('attSearchDate').value=new Date().toISOString().slice(0,10);document.getElementById('expenseDate').value=new Date().toISOString().slice(0,10);document.getElementById('reportMonth').value=new Date().toISOString().slice(0,7);document.getElementById('languageSelect').addEventListener('change',e=>applyLanguage(e.target.value));const languageObserver=new MutationObserver(records=>{const lang=localStorage.getItem(LANGUAGE_KEY)||'gu';for(const rec of records){if(rec.type==='childList')rec.addedNodes.forEach(n=>{if(n.nodeType===Node.TEXT_NODE)translateNode(n,lang);else if(n.nodeType===Node.ELEMENT_NODE){translateNode(n,lang);n.querySelectorAll('*').forEach(el=>{for(const t of el.childNodes)if(t.nodeType===Node.TEXT_NODE)translateNode(t,lang);translateNode(el,lang);});}});}});languageObserver.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['placeholder','title','aria-label']});applySettings();loadSettingsForm();renderCalendar();render();applyLanguage(savedLanguage);checkDueNotifications();
 </script></body></html>
