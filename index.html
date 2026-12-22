@@ -25,8 +25,54 @@ small,.muted{color:var(--muted)}.plan{display:flex;justify-content:space-between
 .metric-note{font-size:12px;color:var(--muted)}.action-link{display:inline-block;padding:9px 12px;border-radius:9px;background:#18794e;color:white;text-decoration:none;font-weight:700}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:480px){.form-row{grid-template-columns:1fr}}
 .language-bar{display:flex;align-items:center;gap:10px;background:#fff;padding:10px 13px;border-radius:12px;margin:0 0 12px;box-shadow:0 2px 10px #00000008}.language-bar label{margin:0;flex:1}.language-bar select{width:auto;min-width:135px}footer{text-align:center;padding:18px;color:#666;font-size:12px}
 @media print{header,.tabs,.no-print,footer{display:none!important}body{background:white}.card{box-shadow:none}}
+
+/* BAJRANG GYM premium black & gold redesign */
+:root{--gold:#e2b84f;--bg:#090909;--ink:#f5f1e7;--muted:#b8b1a2;--panel:#171717;--line:#3b3322;--gold2:#f5d987}
+html{background:var(--bg)} body{background:radial-gradient(ellipse at top,#242016 0%,#0b0b0b 48%,#070707 100%);color:var(--ink);min-height:100vh}
+header{background:linear-gradient(145deg,#050505,#201a0d 70%,#090909);color:#fff;padding:25px 16px 22px;border-bottom:2px solid var(--gold);box-shadow:0 8px 28px #0009;position:relative}
+header:before{content:"✦";display:block;color:var(--gold);font-size:25px;margin-bottom:3px;text-shadow:0 0 15px #e2b84f66}
+header h1{color:var(--gold2);font-size:30px;letter-spacing:3px;text-shadow:0 2px 15px #d9ad4b55}
+header p{color:#d8d0bd}header .gym-phone{color:var(--gold2)}
+main{max-width:900px;padding:16px 14px 28px}
+.language-bar,.menu-head{background:#171717;border:1px solid var(--line);color:var(--gold2);border-radius:13px}
+.language-bar{box-shadow:0 4px 18px #0005}.language-bar label{color:#e8dfcc}
+.menu-head{padding:10px 12px}.menu-toggle{background:linear-gradient(135deg,#e9c45e,#b88627);color:#17120a;border:1px solid #f7df9b}
+.tabs{gap:8px;padding:8px;background:#111;border:1px solid #302817;border-radius:14px}
+button,.tab{border-radius:11px;background:#292929;color:#eee;border:1px solid #403a2d;transition:transform .15s,background .15s}
+button:active,.tab:active{transform:scale(.98)}.tab{background:#222;color:#d6d0c3}.tab.active{background:linear-gradient(135deg,#f2d47d,#c18d2c);color:#17120a;border-color:#f7df9b;box-shadow:0 3px 12px #d9ad4b35}
+.card{background:linear-gradient(155deg,#1b1b1b,#111);border:1px solid #3c321f;border-radius:17px;padding:17px;margin:13px 0;box-shadow:0 8px 24px #0006}
+h2{color:var(--gold2);font-size:19px;border-bottom:1px solid #4a3a1c;padding-bottom:10px}
+.stat{background:linear-gradient(145deg,#282316,#171717);border:1px solid #544321;color:#d9d1c1;border-radius:13px;padding:13px}
+.stat b{color:var(--gold2);font-size:23px}
+label{color:#e7dfce}input,select{background:#0e0e0e;color:#f7f2e7;border:1px solid #55472c;border-radius:10px}input::placeholder{color:#817968}input:focus,select:focus{outline:2px solid #d9ad4b66;border-color:var(--gold)}
+button.primary{background:linear-gradient(135deg,#f0d27b,#bd8a2e);color:#17120a;border:1px solid #f8e3a5;box-shadow:0 4px 14px #d9ad4b25}
+button.secondary{background:#333;color:#f5e6bd;border:1px solid #6b572d}button.danger{background:#8e2929;color:#fff;border:1px solid #c65a5a}
+small,.muted,.metric-note{color:#b6ae9d}.plan{border-bottom:1px solid #393020;color:#e8dfcc}.plan b{color:var(--gold2)}
+.item{background:#151515;border:1px solid #413720;color:#eee;border-radius:13px}.item strong{color:var(--gold2)}
+.receipt{background:#fff;color:#171717;border:1px dashed #a9873e}.year-grid .cal-month{background:#151515;border-color:#40351f}.cal-month h3{color:var(--gold2)}.cal-table th{color:#c6bda9}.cal-table td{color:#eee}.cal-table td.today{background:#b98b31;color:#111}
+.notice{background:#302713;color:#f4dfa8;border:1px solid #665020}.ledger-table{color:#eee}.ledger-table th,.ledger-table td{border-color:#4a402d}.ledger-table th{background:#2a2417;color:#f2d37c}.ledger-month{border-color:#3b3322;color:#eee}.member-pick{background:#211d14;color:#f5e8c7;border-color:#5a4825}.action-link{background:#a77a25;color:#fff}
+footer{color:#918978}
+@media(max-width:480px){header h1{font-size:26px}.card{padding:14px}.tabs .tab{flex:1 1 calc(50% - 8px);white-space:normal;min-height:44px}.grid{gap:8px}.stat b{font-size:20px}}
+@media print{body{background:white;color:#111}.card{background:white;color:#111;border:0}.receipt{background:white}}
+
+
+<style>
+body.firebase-locked>header,body.firebase-locked>main{display:none!important}
+#firebaseGate{position:fixed;inset:0;z-index:99999;background:radial-gradient(circle at top,#292316,#080808 65%);display:flex;align-items:center;justify-content:center;padding:18px;color:#f5d98a;font-family:Arial,sans-serif}
+#firebaseGate .login-card{width:min(420px,100%);background:#151515;border:1px solid #c9a34a;border-radius:22px;padding:28px;box-shadow:0 20px 60px #0009}
+#firebaseGate h1{color:#e4bd60;text-align:center;letter-spacing:2px;margin:0 0 8px}
+#firebaseGate p{color:#c9c0a8;text-align:center}
+#firebaseGate label{display:block;margin:14px 0 6px;color:#e4bd60}
+#firebaseGate input{width:100%;padding:13px;border-radius:10px;border:1px solid #65552f;background:#090909;color:#fff;box-sizing:border-box}
+#firebaseGate button{width:100%;margin-top:18px;padding:14px;border:0;border-radius:10px;background:linear-gradient(135deg,#f5d98a,#b9892f);color:#17120a;font-weight:800;font-size:16px}
+#firebaseGate .err{color:#ff9b8f;min-height:20px;text-align:center;margin-top:10px}
+#cloudAccountBar{display:flex;justify-content:flex-end;gap:10px;align-items:center;padding:8px 14px;color:#d9ad4b;font-size:13px}
+#cloudAccountBar button{background:#24201a;color:#f1d18a;border:1px solid #8e7136;border-radius:8px;padding:7px 12px}
+</style>
 </style></head>
-<body>
+<body class="firebase-locked">
+<div id="firebaseGate"><div class="login-card"><h1>BAJRANG GYM</h1><p>સુરક્ષિત સભ્ય વ્યવસ્થાપન લોગિન</p><form id="firebaseLoginForm"><label for="fbEmail">Email</label><input id="fbEmail" type="email" autocomplete="username" required placeholder="તમારું Email"><label for="fbPassword">Password</label><input id="fbPassword" type="password" autocomplete="current-password" required placeholder="પાસવર્ડ"><button type="submit" id="fbLoginBtn">લોગિન કરો</button><div class="err" id="fbLoginError"></div></form></div></div>
+<div id="cloudAccountBar" class="no-print" style="display:none"><span id="cloudUserLabel"></span><button type="button" id="fbLogoutBtn">Logout</button></div>
 <header><h1 id="gymTitle">BAJRANG GYM</h1><p id="gymTagline">FITNESS • STRENGTH • DISCIPLINE</p><p id="gymAddress">Shiv Shakti Arcade, Kadi-Detroj Rd, Detroj, Gujarat 382120</p><a class="gym-phone" id="gymPhoneDisplay" href="tel:8155809850">Contact Number: 8155809850</a></header>
 <main>
 <div class="language-bar no-print"><label for="languageSelect">ભાષા પસંદ કરો / Select Language</label><select id="languageSelect" aria-label="Select language"><option value="gu">ગુજરાતી</option><option value="en">English</option><option value="hi">हिन्दी</option></select></div>
@@ -63,7 +109,7 @@ small,.muted{color:var(--muted)}.plan{display:flex;justify-content:space-between
 <p class="muted">દરેક મહિનામાં તારીખ સાથે અઠવાડિયાનો વાર દર્શાવેલ છે. ફી મળ્યાની તારીખ નોંધતી વખતે આ કેલેન્ડર જોઈ શકો છો.</p><div id="yearCalendar" class="year-grid"></div></div></section>
 <section id="attendance" class="hidden"><div class="card"><h2>દૈનિક હાજરી નોંધો</h2><label>તારીખ</label><input id="attDate" type="date"><label>સભ્ય પસંદ કરો</label><select id="attMember"></select><label>હાજરી સ્થિતિ</label><select id="attStatus"><option value="present">હાજર</option><option value="absent">ગેરહાજર</option></select><button class="primary" id="saveAttendance">હાજરી સાચવો</button><div id="attendanceToday"></div></div><div class="card"><h2>હાજરી શોધો</h2><label>તારીખ</label><input id="attSearchDate" type="date"><div id="attendanceHistory"></div></div></section>
 <section id="expenses" class="hidden"><div class="card"><h2>આવક અને ખર્ચ વ્યવસ્થાપન</h2><p class="muted">ફી આવક આપમેળે ચુકવણી રેકોર્ડમાંથી ગણાશે. અહીં જિમના ખર્ચ નોંધો.</p><label>ખર્ચની તારીખ</label><input id="expenseDate" type="date"><label>ખર્ચનો પ્રકાર</label><select id="expenseCategory"><option>ભાડું</option><option>લાઇટ બિલ</option><option>સ્ટાફ પગાર</option><option>જિમ સાધનો</option><option>રિપેરિંગ</option><option>સફાઈ</option><option>અન્ય</option></select><label>વિગત</label><input id="expenseNote" placeholder="ખર્ચની ટૂંકી વિગત"><label>રકમ (₹)</label><input id="expenseAmount" type="number" min="1" inputmode="decimal" placeholder="રકમ"><label>ચુકવણી પદ્ધતિ</label><select id="expenseMethod"><option>Cash</option><option>UPI</option><option>Bank</option></select><button class="primary" id="saveExpense">ખર્ચ સાચવો</button><div id="expenseList"></div></div></section>
-<section id="reports" class="hidden"><div class="card"><h2>માસિક રિપોર્ટ</h2><label>મહિનો પસંદ કરો</label><input id="reportMonth" type="month"><div id="reportSummary"></div><button class="secondary" id="reportCsv">રિપોર્ટ CSV ડાઉનલોડ</button></div><div class="card"><h2>મેમ્બરશિપ સ્થિતિ</h2><div id="memberStatusReport"></div></div></section>
+<section id="reports" class="hidden"><div class="card"><h2>માસિક રિપોર્ટ</h2><label>મહિનો પસંદ કરો</label><input id="reportMonth" type="month"><div id="reportSummary"></div><div class="actions"><button class="secondary" id="reportCsv">Excel રિપોર્ટ (CSV)</button><button class="secondary" id="reportPdf">PDF રિપોર્ટ / પ્રિન્ટ</button><button class="secondary" id="memberExcel">સભ્યોની Excel યાદી</button></div></div><div class="card"><h2>મેમ્બરશિપ સ્થિતિ</h2><div id="memberStatusReport"></div></div></section>
 <section id="backup" class="hidden"><div class="card"><h2>સેટિંગ્સ અને બેકઅપ</h2>
 <h3>જિમની વિગતો</h3><label>જિમનું નામ</label><input id="cfgGymName"><label>ટેગલાઇન</label><input id="cfgTagline"><label>જિમનું સરનામું</label><input id="cfgAddress"><label>જિમનો મોબાઇલ નંબર (રસીદ પર છપાશે)</label><input id="cfgGymPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="10 અંકનો જિમનો નંબર">
 <h3>મેમ્બરશિપ ફી પ્લાન</h3><p class="muted">દરેક પ્લાનની ફી અને મહિનાની સંખ્યા બદલી શકો છો.</p>
@@ -74,6 +120,9 @@ small,.muted{color:var(--muted)}.plan{display:flex;justify-content:space-between
 <hr><h3>ડેટા બેકઅપ અને રિસ્ટોર</h3><p class="muted">સભ્યોનો ડેટા આ મોબાઇલના આ બ્રાઉઝરમાં જ રહે છે. એપ/બ્રાઉઝર ડેટા સાફ થાય અથવા મોબાઇલ બદલાય તો ડેટા ગુમાઈ શકે છે. નિયમિત બેકઅપ ડાઉનલોડ કરો. બેકઅપમાં સભ્યો, ચુકવણી રેકોર્ડ, PIN અને સેટિંગ્સ સામેલ છે.</p><button class="secondary" id="export">બેકઅપ ડાઉનલોડ (JSON)</button><label>બેકઅપ પાછો લાવો</label><input type="file" id="restore" accept=".json,application/json"><button class="secondary" id="csv">સભ્યોની Excel માટે CSV યાદી</button><p><b>હાલની UPI ID:</b> <span id="upiDisplay">amitthakor8498-1@okicici</span></p>
 </div></section>
 </main><footer>BAJRANG GYM • Local single-device fee register</footer>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 
 // Language selector: Gujarati (default), English and Hindi. Preference is saved on this device.
@@ -178,21 +227,63 @@ function translateNode(node,lang){if(node.nodeType===Node.TEXT_NODE){if(!languag
 function applyLanguage(lang){lang=['gu','en','hi'].includes(lang)?lang:'gu';localStorage.setItem(LANGUAGE_KEY,lang);document.documentElement.lang=lang;document.querySelectorAll('body *').forEach(el=>{for(const n of el.childNodes)if(n.nodeType===Node.TEXT_NODE)translateNode(n,lang);translateNode(el,lang);});let picker=document.getElementById('languageSelect');if(picker)picker.value=lang;}
 const savedLanguage=localStorage.getItem(LANGUAGE_KEY)||'gu';
 
+
+const firebaseConfig={apiKey:"AIzaSyCrmg0V5pqEDTaZHoed7Rv4VgN_2VEItlc",authDomain:"bajrang-gym-9a554.firebaseapp.com",projectId:"bajrang-gym-9a554",storageBucket:"bajrang-gym-9a554.firebasestorage.app",messagingSenderId:"696894459869",appId:"1:696894459869:web:845d094c1876ad68deb034"};
+let fbAuth=null,fbDb=null,activeUid=null,cloudReady=false,cloudWriteTimer=null;
+try{firebase.initializeApp(firebaseConfig);fbAuth=firebase.auth();fbDb=firebase.firestore();}catch(e){console.error('Firebase init failed',e);}
+function cloudPayload(){return {members,attendance,expenses,settings,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};}
+function saveCloudNow(){
+ if(!cloudReady||!activeUid||!fbDb)return;
+ const uid=activeUid;
+ fbDb.collection('users').doc(uid).collection('appData').doc('main').set(cloudPayload(),{merge:true})
+ .catch(e=>{console.error(e);const el=document.getElementById('fbLoginError');if(el)el.textContent='Cloud save નિષ્ફળ: '+e.message;});
+}
+function scheduleCloudSave(){if(!cloudReady)return;clearTimeout(cloudWriteTimer);cloudWriteTimer=setTimeout(saveCloudNow,350);}
+async function loadCloudUser(user){
+ activeUid=user.uid;cloudReady=false;
+ document.body.classList.add('firebase-locked');
+ document.getElementById('firebaseGate').style.display='flex';
+ document.getElementById('fbLoginError').textContent='ડેટા લોડ થઈ રહ્યો છે...';
+ try{
+  const ref=fbDb.collection('users').doc(user.uid).collection('appData').doc('main');
+  const snap=await ref.get();
+  if(snap.exists){
+   const d=snap.data();members=Array.isArray(d.members)?d.members:[];attendance=Array.isArray(d.attendance)?d.attendance:[];expenses=Array.isArray(d.expenses)?d.expenses:[];
+   settings={...DEFAULT_SETTINGS,...(d.settings||{})};
+  }else{
+   // First login starts with a clean, account-specific cloud dataset.
+   members=[];attendance=[];expenses=[];settings={...DEFAULT_SETTINGS,plans:DEFAULT_SETTINGS.plans.map(x=>({...x}))};
+   await ref.set(cloudPayload());
+  }
+  localStorage.setItem(KEY,JSON.stringify(members));localStorage.setItem(ATTKEY,JSON.stringify(attendance));localStorage.setItem(EXPKEY,JSON.stringify(expenses));localStorage.setItem(SETTINGSKEY,JSON.stringify(settings));
+  cloudReady=true;document.getElementById('firebaseGate').style.display='none';document.body.classList.remove('firebase-locked');
+  document.getElementById('cloudAccountBar').style.display='flex';document.getElementById('cloudUserLabel').textContent=user.email||'Signed in';
+  applySettings();loadSettingsForm();renderCalendar();render();applyLanguage(savedLanguage);checkDueNotifications();
+ }catch(e){console.error(e);document.getElementById('fbLoginError').textContent='ડેટા લોડ થયો નથી. Firestore Rules તપાસો: '+e.message;await fbAuth.signOut();}
+}
+document.addEventListener('DOMContentLoaded',()=>{
+ const form=document.getElementById('firebaseLoginForm');
+ if(form)form.addEventListener('submit',async e=>{e.preventDefault();const btn=document.getElementById('fbLoginBtn');btn.disabled=true;document.getElementById('fbLoginError').textContent='';try{await fbAuth.signInWithEmailAndPassword(document.getElementById('fbEmail').value.trim(),document.getElementById('fbPassword').value);}catch(err){document.getElementById('fbLoginError').textContent='લોગિન નિષ્ફળ: '+err.message;}finally{btn.disabled=false;}});
+ const logout=document.getElementById('fbLogoutBtn');if(logout)logout.addEventListener('click',async()=>{cloudReady=false;activeUid=null;await fbAuth.signOut();members=[];attendance=[];expenses=[];document.getElementById('cloudAccountBar').style.display='none';document.body.classList.add('firebase-locked');document.getElementById('firebaseGate').style.display='flex';});
+ if(!fbAuth||!fbDb){document.getElementById('fbLoginError').textContent='Firebase શરૂ થયું નથી. ઇન્ટરનેટ અને Firebase config તપાસો.';return;}
+ fbAuth.onAuthStateChanged(user=>{if(user)loadCloudUser(user);else{cloudReady=false;activeUid=null;document.body.classList.add('firebase-locked');document.getElementById('firebaseGate').style.display='flex';}});
+});
+
 const KEY='bajrangGymMembersV1', PINKEY='bajrangGymPin';
 let members=JSON.parse(localStorage.getItem(KEY)||'[]');
 const SETTINGSKEY='bajrangGymSettingsV1';
 const ATTKEY='bajrangGymAttendanceV1', EXPKEY='bajrangGymExpensesV1';
 let attendance=JSON.parse(localStorage.getItem(ATTKEY)||'[]');
 let expenses=JSON.parse(localStorage.getItem(EXPKEY)||'[]');
-function saveOps(){localStorage.setItem(ATTKEY,JSON.stringify(attendance));localStorage.setItem(EXPKEY,JSON.stringify(expenses));}
+function saveOps(){localStorage.setItem(ATTKEY,JSON.stringify(attendance));localStorage.setItem(EXPKEY,JSON.stringify(expenses));scheduleCloudSave();}
 const DEFAULT_SETTINGS={gymName:'BAJRANG GYM',tagline:'FITNESS • STRENGTH • DISCIPLINE',address:'Shiv Shakti Arcade, Kadi-Detroj Rd, Detroj, Gujarat 382120',gymPhone:'8155809850',upi:'amitthakor8498-1@okicici',memberPrefix:'BG-',reminderDays:7,plans:[{name:'માસિક પ્લાન',label:'માસિક',amount:1000,months:1},{name:'ત્રિમાસિક પ્લાન',label:'ત્રિમાસિક',amount:2500,months:3},{name:'અર્ધવાર્ષિક પ્લાન',label:'અર્ધવાર્ષિક',amount:4500,months:6},{name:'વાર્ષિક પ્લાન',label:'વાર્ષિક',amount:8000,months:12}]};
 let settings={...DEFAULT_SETTINGS,...JSON.parse(localStorage.getItem(SETTINGSKEY)||'{}')};
 if(!/^\d{10}$/.test(String(settings.gymPhone||''))){settings.gymPhone=DEFAULT_SETTINGS.gymPhone;localStorage.setItem(SETTINGSKEY,JSON.stringify(settings));}
 settings.plans=Array.isArray(settings.plans)&&settings.plans.length===4?settings.plans:DEFAULT_SETTINGS.plans.map(x=>({...x}));
 const money=n=>'₹'+Number(n||0).toLocaleString('en-IN');
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function persist(){localStorage.setItem(KEY,JSON.stringify(members));render()}
-function saveSettingsData(){localStorage.setItem(SETTINGSKEY,JSON.stringify(settings));applySettings()}
+function persist(){localStorage.setItem(KEY,JSON.stringify(members));render();scheduleCloudSave()}
+function saveSettingsData(){localStorage.setItem(SETTINGSKEY,JSON.stringify(settings));applySettings();scheduleCloudSave()}
 function applySettings(){document.getElementById('gymTitle').textContent=settings.gymName;document.getElementById('gymTagline').textContent=settings.tagline;document.getElementById('gymAddress').textContent=settings.address;document.getElementById('gymPhoneDisplay').textContent='Contact Number: '+(settings.gymPhone||DEFAULT_SETTINGS.gymPhone);document.getElementById('gymPhoneDisplay').href='tel:'+(settings.gymPhone||DEFAULT_SETTINGS.gymPhone);document.getElementById('upiDisplay').textContent=settings.upi;document.getElementById('dashboardPlans').innerHTML=settings.plans.map(p=>`<div class="plan"><span>${esc(p.label)} – ${p.months} મહિના</span><b>${money(p.amount)}</b></div>`).join('');let sel=document.getElementById('plan'),old=sel.value;sel.innerHTML=settings.plans.map((p,i)=>`<option value="${p.amount}|${esc(p.name)}|${p.months}">${esc(p.label)} – ${money(p.amount)}</option>`).join('');if(old&&[...sel.options].some(o=>o.value===old))sel.value=old;}
 function loadSettingsForm(){document.getElementById('cfgGymName').value=settings.gymName;document.getElementById('cfgTagline').value=settings.tagline;document.getElementById('cfgAddress').value=settings.address;document.getElementById('cfgGymPhone').value=settings.gymPhone||DEFAULT_SETTINGS.gymPhone;document.getElementById('cfgUpi').value=settings.upi;document.getElementById('cfgPrefix').value=settings.memberPrefix;document.getElementById('cfgReminderDays').value=settings.reminderDays;document.getElementById('planSettings').innerHTML=settings.plans.map((p,i)=>`<div class="item"><b>${esc(p.label)} (${p.months} મહિના)</b><label>પ્લાનનું નામ</label><input id="planLabel${i}" value="${esc(p.label)}"><label>ફી (₹)</label><input id="planAmount${i}" type="number" min="0" value="${Number(p.amount)}"><label>મહિના</label><input id="planMonths${i}" type="number" min="1" max="36" value="${Number(p.months)}"></div>`).join('');}
 
@@ -222,8 +313,10 @@ function calculateDueDate(paymentDate,months){
 }
 function dueInfo(m){
  let base=null, months=Number(m.months||1);
+ if(m.paused)return {date:m.due?new Date(m.due):new Date(),days:99999};
  let ps=(m.payments||[]).slice().sort((a,b)=>new Date(b.date)-new Date(a.date));
- if(ps.length){let p=ps[0];base=calculateDueDate(p.date,Number(p.months||months));}
+ if(m.resumeActive&&m.due&&(!ps.length||new Date(ps[ps.length-1].date)<new Date(m.resumedAt||m.joined))){base=new Date(m.due);}
+ else if(ps.length){let p=ps[0];base=calculateDueDate(p.date,Number(p.months||months));}
  else if(m.due){base=new Date(m.due);}
  else {base=calculateDueDate(m.joined||new Date(),months);}
  if(!base||isNaN(base.getTime()))base=calculateDueDate(m.joined||new Date(),months);
@@ -232,19 +325,47 @@ function dueInfo(m){
 }
 function dueLabel(m){let d=dueInfo(m),date=d.date.toLocaleDateString('gu-IN');if(d.days<0)return `<span class="due-late">ડ્યુ તારીખ: ${date} • ${Math.abs(d.days)} દિવસથી બાકી</span>`;if(d.days===0)return `<span class="due-warn">આજે ફી ભરવાની છે • ${date}</span>`;return `<span class="${d.days<=7?'due-warn':'due-good'}">ડ્યુ તારીખ: ${date} • ${d.days} દિવસ બાકી</span>`}
 function checkDueNotifications(){
- let eligible=members.filter(m=>dueInfo(m).days<=Number(settings.reminderDays??7));
+ let eligible=members.filter(m=>!m.paused&&dueInfo(m).days<=Number(settings.reminderDays??7));
  let status=document.getElementById('notifyStatus');if(status){let perm=('Notification' in window)?Notification.permission:'unsupported';status.textContent=perm==='granted'?'નોટિફિકેશન ચાલુ છે.':perm==='denied'?'નોટિફિકેશન બંધ છે. Chrome સેટિંગ્સમાં પરવાનગી આપો.':'રિમાઇન્ડર માટે નોટિફિકેશનની પરવાનગી આપો.';}
  if(!('Notification' in window)||Notification.permission!=='granted'||!eligible.length)return;
  let key='bajrangGymDueNotice-'+new Date().toISOString().slice(0,10);if(localStorage.getItem(key))return;
  let overdue=eligible.filter(m=>dueInfo(m).days<0).length,soon=eligible.length-overdue;
  new Notification('BAJRANG GYM – ફી રિમાઇન્ડર',{body:`${overdue} સભ્યોની ફી ડ્યુ તારીખ વીતી ગઈ છે અને ${soon} સભ્યોની ફી આગામી 7 દિવસમાં ડ્યુ છે.`});localStorage.setItem(key,'1');
 }
+
+function pauseMember(id){
+ const m=members.find(x=>x.id===id);if(!m||m.paused)return;
+ const pin=prompt('સભ્યપદ Pause કરવા એડમિન PIN દાખલ કરો');
+ if(pin!==(localStorage.getItem(PINKEY)||'1234'))return alert('ખોટો PIN');
+ const reason=prompt('Pause કરવાનું કારણ (વૈકલ્પિક):','');
+ if(reason===null)return;
+ const at=new Date().toISOString();
+ m.statusHistory=m.statusHistory||[];
+ m.statusHistory.push({action:'PAUSE',date:at,reason});
+ m.paused=true;m.pausedAt=at;m.pauseReason=reason.trim();m.resumeActive=false;
+ persist();alert('સભ્યપદ Pause થયું. હવે સભ્ય Active ગણાશે નહીં.');
+}
+function resumeMember(id){
+ const m=members.find(x=>x.id===id);if(!m||!m.paused)return;
+ const pin=prompt('સભ્યપદ Resume કરવા એડમિન PIN દાખલ કરો');
+ if(pin!==(localStorage.getItem(PINKEY)||'1234'))return alert('ખોટો PIN');
+ const raw=prompt('નવી જોડાણ તારીખ (YYYY-MM-DD)',new Date().toISOString().slice(0,10));
+ if(!raw)return;
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(raw)||isNaN(new Date(raw+'T12:00:00').getTime()))return alert('યોગ્ય તારીખ નાખો.');
+ const start=new Date(raw+'T12:00:00');
+ m.statusHistory=m.statusHistory||[];
+ m.statusHistory.push({action:'RESUME',date:start.toISOString(),previousPause:m.pausedAt||null});
+ m.joined=start.toISOString();m.resumedAt=start.toISOString();m.due=calculateDueDate(start,Number(m.months||1)).toISOString();
+ m.paid=false;m.paused=false;m.pausedAt=null;m.pauseReason='';m.resumeActive=true;
+ persist();alert('સભ્યનું નવું જોડાણ શરૂ થયું. નવી Due Date ગણાઈ ગઈ છે.');
+}
+
 function render(){
  let paid=members.flatMap(m=>m.payments||[]),now=new Date(),monthSum=paid.filter(p=>{let d=new Date(p.date);return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear()}).reduce((a,p)=>a+p.amount,0);
- document.getElementById('count').textContent=members.length;document.getElementById('total').textContent=money(paid.reduce((a,p)=>a+p.amount,0));document.getElementById('monthTotal').textContent=money(monthSum);let unpaid=members.filter(m=>dueInfo(m).days<=0);document.getElementById('due').textContent=unpaid.length;let late=unpaid.filter(m=>dueInfo(m).days<0),soon=members.filter(m=>dueInfo(m).days>=0&&dueInfo(m).days<=7);document.getElementById('dueSoon').textContent=soon.length;document.getElementById('overdue').textContent=late.length;let ym=now.toISOString().slice(0,7),monthExpense=expenses.filter(e=>e.date.slice(0,7)===ym).reduce((n,e)=>n+Number(e.amount||0),0),todayKey=now.toISOString().slice(0,10);document.getElementById('dashExpense').textContent=money(monthExpense);document.getElementById('dashNet').textContent=money(monthSum-monthExpense);document.getElementById('dashAttendance').textContent=attendance.filter(a=>a.date===todayKey&&a.status==='present').length;document.getElementById('overdueList').innerHTML=late.length?late.sort((a,b)=>dueInfo(a).days-dueInfo(b).days).map(m=>`<div class="notice"><b>${esc(m.name)}</b> • ${esc(m.phone)}<br>${dueLabel(m)}<br><button class="secondary" onclick="showLedger(${m.id})">સભ્ય ખાતું જુઓ</button> <button class="secondary" onclick="collect(${m.id})">ફી મળી</button> <button class="secondary" onclick="whatsappReminder(${m.id})">WhatsApp</button></div>`).join(''):'હાલ કોઈ સભ્યની ડ્યુ તારીખ વીતી નથી.';let alertList=soon;document.getElementById('dueAlerts').innerHTML=alertList.length?alertList.sort((a,b)=>dueInfo(a).days-b.dueInfo(b).days).map(m=>`<div class="notice"><b>${esc(m.name)}</b> • ${esc(m.phone)}<br>${dueLabel(m)}</div>`).join(''):`આગામી ${Number(settings.reminderDays??7)} દિવસમાં કોઈ સભ્યની ફી ડ્યુ નથી.`;
+ document.getElementById('count').textContent=members.length;document.getElementById('total').textContent=money(paid.reduce((a,p)=>a+p.amount,0));document.getElementById('monthTotal').textContent=money(monthSum);let unpaid=members.filter(m=>!m.paused&&dueInfo(m).days<=0);document.getElementById('due').textContent=unpaid.length;let late=unpaid.filter(m=>dueInfo(m).days<0),soon=members.filter(m=>!m.paused&&dueInfo(m).days>=0&&dueInfo(m).days<=7);document.getElementById('dueSoon').textContent=soon.length;document.getElementById('overdue').textContent=late.length;let ym=now.toISOString().slice(0,7),monthExpense=expenses.filter(e=>e.date.slice(0,7)===ym).reduce((n,e)=>n+Number(e.amount||0),0),todayKey=now.toISOString().slice(0,10);document.getElementById('dashExpense').textContent=money(monthExpense);document.getElementById('dashNet').textContent=money(monthSum-monthExpense);document.getElementById('dashAttendance').textContent=attendance.filter(a=>a.date===todayKey&&a.status==='present').length;document.getElementById('overdueList').innerHTML=late.length?late.sort((a,b)=>dueInfo(a).days-dueInfo(b).days).map(m=>`<div class="notice"><b>${esc(m.name)}</b> • ${esc(m.phone)}<br>${dueLabel(m)}<br><button class="secondary" onclick="showLedger(${m.id})">સભ્ય ખાતું જુઓ</button> <button class="secondary" onclick="collect(${m.id})">ફી મળી</button> <button class="secondary" onclick="whatsappReminder(${m.id})">WhatsApp</button></div>`).join(''):'હાલ કોઈ સભ્યની ડ્યુ તારીખ વીતી નથી.';let alertList=soon;document.getElementById('dueAlerts').innerHTML=alertList.length?alertList.sort((a,b)=>dueInfo(a).days-b.dueInfo(b).days).map(m=>`<div class="notice"><b>${esc(m.name)}</b> • ${esc(m.phone)}<br>${dueLabel(m)}</div>`).join(''):`આગામી ${Number(settings.reminderDays??7)} દિવસમાં કોઈ સભ્યની ફી ડ્યુ નથી.`;
  document.getElementById('recent').innerHTML=paid.length?paid.slice(-5).reverse().map(p=>`<div class="plan"><span>મળ્યાની તારીખ: ${new Date(p.date).toLocaleDateString('en-IN')} (${weekday(p.date)})<br>ફી મહિનો: ${monthRange(p.feeMonth,p.months)} • ${esc(p.method)}</span><b>${money(p.amount)}</b></div>`).join(''):'હજુ કોઈ ચુકવણી નથી.';
  let q=(document.getElementById('search')?.value||'').toLowerCase();
- document.getElementById('list').innerHTML=members.filter(m=>(m.name+' '+m.phone).toLowerCase().includes(q)).map(m=>`<div class="item"><strong>${esc(m.name)} <span class="gold">${money(m.amount)}</span></strong><small>સભ્ય નંબર: ${esc(m.memberNo||String(m.id))}<br>${esc(m.phone)} • ${esc(m.plan)} • ${m.paid?'ફી મળી':'ફી બાકી'}</small><p>${dueLabel(m)}</p>${(m.payments||[]).map(p=>`<p class="muted">મળ્યાની તારીખ: ${new Date(p.date).toLocaleDateString('en-IN')} (${weekday(p.date)})<br>ફી મહિનો: ${monthRange(p.feeMonth,p.months)} • ${esc(p.method)}</p>`).join('')}<div class="actions"><button class="secondary" onclick="editMember(${m.id})">✏️ એડિટ</button><button class="secondary" onclick="showLedger(${m.id})">સભ્ય ખાતું</button><button class="secondary" onclick="receipt(${m.id})">રસીદ</button><button class="secondary" onclick="whatsappReminder(${m.id})">WhatsApp Reminder</button>${m.paid?'':`<button class="secondary" onclick="collect(${m.id})">ફી મળી</button>`}<button class="secondary danger" onclick="removeMember(${m.id})">ડિલીટ</button></div></div>`).join('')||'<p class="muted">કોઈ સભ્ય મળ્યો નથી.</p>';
+ document.getElementById('list').innerHTML=members.filter(m=>(m.name+' '+m.phone).toLowerCase().includes(q)).map(m=>`<div class="item"><strong>${esc(m.name)} <span class="gold">${money(m.amount)}</span></strong><small>સભ્ય નંબર: ${esc(m.memberNo||String(m.id))}<br>${esc(m.phone)} • ${esc(m.plan)} • ${m.paused?'Pause':'Active'} • ${m.paid?'ફી મળી':'ફી બાકી'}</small><p>${m.paused?'<span class="due-late">સભ્યપદ Pause છે</span>':dueLabel(m)}</p>${(m.payments||[]).map(p=>`<p class="muted">મળ્યાની તારીખ: ${new Date(p.date).toLocaleDateString('en-IN')} (${weekday(p.date)})<br>ફી મહિનો: ${monthRange(p.feeMonth,p.months)} • ${esc(p.method)}</p>`).join('')}<div class="actions"><button class="secondary" onclick="editMember(${m.id})">✏️ એડિટ</button><button class="secondary" onclick="showLedger(${m.id})">સભ્ય ખાતું</button><button class="secondary" onclick="receipt(${m.id})">રસીદ</button><button class="secondary" onclick="printMemberQR(${m.id})">QR ID કાર્ડ</button>${m.paused?`<button class="secondary" onclick="resumeMember(${m.id})">▶ Resume</button>`:`<button class="secondary" onclick="pauseMember(${m.id})">⏸ Pause</button>`}<button class="secondary" onclick="whatsappReminder(${m.id})">WhatsApp Reminder</button>${m.paid?'':`<button class="secondary" onclick="collect(${m.id})">ફી મળી</button>`}<button class="secondary danger" onclick="removeMember(${m.id})">ડિલીટ</button></div></div>`).join('')||'<p class="muted">કોઈ સભ્ય મળ્યો નથી.</p>';
  if(!document.getElementById('ledger').classList.contains('hidden'))renderLedger();
  refreshOperationalPanels();
 }
@@ -264,7 +385,7 @@ function renderLedger(selectedId){
  <div class="item"><h3>દરેક મહિનાની અલગ વિગત</h3>${monthly.length?monthly.map((x,i)=>`<div class="ledger-month"><span>${i+1}. ${x.month}<br><small>મળ્યાની તારીખ: ${x.date} • ${esc(x.method)}</small></span><b>${money(x.amount)}</b></div>`).join(''):'<p class="muted">માસિક રેકોર્ડ ઉપલબ્ધ નથી.</p>'}</div>`;
 }
 document.getElementById('ledgerSearch').addEventListener('input',()=>renderLedger());
-function collect(id){let m=members.find(x=>x.id===id);if(!m)return;let pin=prompt('એડમિન PIN દાખલ કરો');if(pin!==(localStorage.getItem(PINKEY)||'1234'))return alert('ખોટો PIN');let method=prompt('ચુકવણી Cash કે UPI?',m.method||'Cash');if(!method)return;let received=prompt('ફી મળ્યાની તારીખ (YYYY-MM-DD)',new Date().toISOString().slice(0,10));if(!received)return;if(!/^\d{4}-\d{2}-\d{2}$/.test(received))return alert('તારીખ YYYY-MM-DD માં નાખો');let feeMonth=prompt('ફી કયા મહિનાથી? (YYYY-MM)',new Date().toISOString().slice(0,7));if(!feeMonth||!/^\d{4}-\d{2}$/.test(feeMonth))return alert('મહિનો YYYY-MM માં નાખો');m.paid=true;m.method=method;m.payments=m.payments||[];m.payments.push({date:new Date(received+'T12:00:00').toISOString(),feeMonth,months:Number(m.months||1),amount:m.amount,method});m.due=calculateDueDate(new Date(received+'T12:00:00'),Number(m.months||1)).toISOString();persist()}
+function collect(id){let m=members.find(x=>x.id===id);if(!m)return;if(m.paused)return alert('આ સભ્યનું સભ્યપદ Pause છે. પહેલા Resume કરો.');let pin=prompt('એડમિન PIN દાખલ કરો');if(pin!==(localStorage.getItem(PINKEY)||'1234'))return alert('ખોટો PIN');let method=prompt('ચુકવણી Cash કે UPI?',m.method||'Cash');if(!method)return;let received=prompt('ફી મળ્યાની તારીખ (YYYY-MM-DD)',new Date().toISOString().slice(0,10));if(!received)return;if(!/^\d{4}-\d{2}-\d{2}$/.test(received))return alert('તારીખ YYYY-MM-DD માં નાખો');let feeMonth=prompt('ફી કયા મહિનાથી? (YYYY-MM)',new Date().toISOString().slice(0,7));if(!feeMonth||!/^\d{4}-\d{2}$/.test(feeMonth))return alert('મહિનો YYYY-MM માં નાખો');m.paid=true;m.method=method;m.payments=m.payments||[];m.payments.push({date:new Date(received+'T12:00:00').toISOString(),feeMonth,months:Number(m.months||1),amount:m.amount,method});m.due=calculateDueDate(new Date(received+'T12:00:00'),Number(m.months||1)).toISOString();persist()}
 function editMember(id){
  let m=members.find(x=>x.id===id);if(!m)return;
  let pin=prompt('સભ્યની વિગતો બદલવા એડમિન PIN દાખલ કરો');if(pin!==(localStorage.getItem(PINKEY)||'1234'))return alert('ખોટો PIN');
@@ -297,7 +418,37 @@ function receipt(id){
  const rows=ps.map((p,i)=>`<tr><td>${i+1}</td><td>${monthRangeReceipt(p.feeMonth,p.months)}</td><td>${dateFmt(p.date)} (${new Date(p.date).toLocaleDateString(locale,{weekday:'long'})})</td><td>${money(p.amount)}</td><td>${tr(p.method||'—')}</td></tr>`).join('');
  let w=window.open('','_blank');if(!w){alert(tr('રસીદ ખોલવા માટે બ્રાઉઝરમાં પોપ-અપની મંજૂરી આપો.'));return;}
  const due=dueInfo(m);const dueText=due.days<0?tr('મુદત વીતી ગઈ')+' – '+Math.abs(due.days)+' '+tr('દિવસથી બાકી'):due.days===0?tr('આજે ફી ભરવાની છે'):tr('આગામી ડ્યુ તારીખ')+' '+due.date.toLocaleDateString(locale);
- const html=`<!doctype html><html lang="${lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(settings.gymName)} – ${tr('રસીદ')}</title><style>body{font-family:Arial,sans-serif;padding:20px;color:#171717;max-width:850px;margin:auto}.head{text-align:center;border:2px solid #171717;border-bottom:5px solid #d9ad4b;padding:16px;border-radius:10px}.head h2{color:#a47b28;letter-spacing:2px;margin:0}.head p{margin:5px 0;color:#444}.head p:last-child{font-weight:700}h3{margin-top:20px;color:#8b6825}table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px}th,td{border:1px solid #ccc;padding:8px;text-align:left}th{background:#f7f0df}.sum{display:flex;gap:20px;flex-wrap:wrap;margin:15px 0;padding:12px;background:#f7f4ec;border-left:4px solid #d9ad4b}.sum b{font-size:18px}.print{padding:10px 18px;background:#171717;color:#f4d27b;border:0;border-radius:8px}@media print{.print{display:none}body{padding:0}}</style><div class="head"><h2>${esc(settings.gymName)}</h2><p>${esc(settings.tagline)}</p><p>${esc(settings.address)}</p><p><b>${tr('જિમ મોબાઇલ')}:</b> ${esc(settings.gymPhone||DEFAULT_SETTINGS.gymPhone)}</p></div><h3>${tr('સભ્યની સંપૂર્ણ ફી ખાતાવહી / રસીદ')}</h3><p><b>${tr('સભ્યનું નામ')}:</b> ${esc(m.name)}<br><b>${tr('મોબાઇલ નંબર')}:</b> ${esc(m.phone)}<br><b>${tr('મેમ્બરશિપ પ્લાન')}:</b> ${esc(tr(m.plan||'—'))}<br><b>${tr('નોંધણી તારીખ')}:</b> ${dateFmt(m.joined)}</p><div class="sum"><div>${tr('કુલ ચૂકવેલી ફી')}<br><b>${money(total)}</b></div><div>${tr('ચૂકવેલા અલગ મહિના')}<br><b>${mk.size} ${tr('મહિના')}</b></div><div>${tr('કુલ ચુકવણીઓ')}<br><b>${ps.length}</b></div></div><h3>${tr('દરેક ચુકવણીની વિગત')}</h3><table><thead><tr><th>${tr('ક્રમ')}</th><th>${tr('કયા મહિના માટે')}</th><th>${tr('ફી મળ્યાની તારીખ અને વાર')}</th><th>${tr('રકમ')}</th><th>${tr('પદ્ધતિ')}</th></tr></thead><tbody>${rows||`<tr><td colspan="5">${tr('હજુ કોઈ ચુકવણી નોંધાઈ નથી.')}</td></tr>`}</tbody></table><p><b>${tr('હાલની ડ્યુ સ્થિતિ')}:</b> ${dueText}</p><p>${tr('આભાર!')} – BAJRANG GYM</p><button class="print" onclick="window.print()">${tr('પ્રિન્ટ / Save PDF')}</button></html>`;
+ const html=`<!doctype html><html lang="${lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(settings.gymName)} – ${tr('રસીદ')}</title><style>body{font-family:Arial,sans-serif;padding:20px;color:#171717;max-width:850px;margin:auto}.head{text-align:center;border:2px solid #171717;border-bottom:5px solid #d9ad4b;padding:16px;border-radius:10px}.head h2{color:#a47b28;letter-spacing:2px;margin:0}.head p{margin:5px 0;color:#444}.head p:last-child{font-weight:700}h3{margin-top:20px;color:#8b6825}table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px}th,td{border:1px solid #ccc;padding:8px;text-align:left}th{background:#f7f0df}.sum{display:flex;gap:20px;flex-wrap:wrap;margin:15px 0;padding:12px;background:#f7f4ec;border-left:4px solid #d9ad4b}.sum b{font-size:18px}.print{padding:10px 18px;background:#171717;color:#f4d27b;border:0;border-radius:8px}@media print{.print{display:none}body{padding:0}}
+/* BAJRANG GYM premium black & gold redesign */
+:root{--gold:#e2b84f;--bg:#090909;--ink:#f5f1e7;--muted:#b8b1a2;--panel:#171717;--line:#3b3322;--gold2:#f5d987}
+html{background:var(--bg)} body{background:radial-gradient(ellipse at top,#242016 0%,#0b0b0b 48%,#070707 100%);color:var(--ink);min-height:100vh}
+header{background:linear-gradient(145deg,#050505,#201a0d 70%,#090909);color:#fff;padding:25px 16px 22px;border-bottom:2px solid var(--gold);box-shadow:0 8px 28px #0009;position:relative}
+header:before{content:"✦";display:block;color:var(--gold);font-size:25px;margin-bottom:3px;text-shadow:0 0 15px #e2b84f66}
+header h1{color:var(--gold2);font-size:30px;letter-spacing:3px;text-shadow:0 2px 15px #d9ad4b55}
+header p{color:#d8d0bd}header .gym-phone{color:var(--gold2)}
+main{max-width:900px;padding:16px 14px 28px}
+.language-bar,.menu-head{background:#171717;border:1px solid var(--line);color:var(--gold2);border-radius:13px}
+.language-bar{box-shadow:0 4px 18px #0005}.language-bar label{color:#e8dfcc}
+.menu-head{padding:10px 12px}.menu-toggle{background:linear-gradient(135deg,#e9c45e,#b88627);color:#17120a;border:1px solid #f7df9b}
+.tabs{gap:8px;padding:8px;background:#111;border:1px solid #302817;border-radius:14px}
+button,.tab{border-radius:11px;background:#292929;color:#eee;border:1px solid #403a2d;transition:transform .15s,background .15s}
+button:active,.tab:active{transform:scale(.98)}.tab{background:#222;color:#d6d0c3}.tab.active{background:linear-gradient(135deg,#f2d47d,#c18d2c);color:#17120a;border-color:#f7df9b;box-shadow:0 3px 12px #d9ad4b35}
+.card{background:linear-gradient(155deg,#1b1b1b,#111);border:1px solid #3c321f;border-radius:17px;padding:17px;margin:13px 0;box-shadow:0 8px 24px #0006}
+h2{color:var(--gold2);font-size:19px;border-bottom:1px solid #4a3a1c;padding-bottom:10px}
+.stat{background:linear-gradient(145deg,#282316,#171717);border:1px solid #544321;color:#d9d1c1;border-radius:13px;padding:13px}
+.stat b{color:var(--gold2);font-size:23px}
+label{color:#e7dfce}input,select{background:#0e0e0e;color:#f7f2e7;border:1px solid #55472c;border-radius:10px}input::placeholder{color:#817968}input:focus,select:focus{outline:2px solid #d9ad4b66;border-color:var(--gold)}
+button.primary{background:linear-gradient(135deg,#f0d27b,#bd8a2e);color:#17120a;border:1px solid #f8e3a5;box-shadow:0 4px 14px #d9ad4b25}
+button.secondary{background:#333;color:#f5e6bd;border:1px solid #6b572d}button.danger{background:#8e2929;color:#fff;border:1px solid #c65a5a}
+small,.muted,.metric-note{color:#b6ae9d}.plan{border-bottom:1px solid #393020;color:#e8dfcc}.plan b{color:var(--gold2)}
+.item{background:#151515;border:1px solid #413720;color:#eee;border-radius:13px}.item strong{color:var(--gold2)}
+.receipt{background:#fff;color:#171717;border:1px dashed #a9873e}.year-grid .cal-month{background:#151515;border-color:#40351f}.cal-month h3{color:var(--gold2)}.cal-table th{color:#c6bda9}.cal-table td{color:#eee}.cal-table td.today{background:#b98b31;color:#111}
+.notice{background:#302713;color:#f4dfa8;border:1px solid #665020}.ledger-table{color:#eee}.ledger-table th,.ledger-table td{border-color:#4a402d}.ledger-table th{background:#2a2417;color:#f2d37c}.ledger-month{border-color:#3b3322;color:#eee}.member-pick{background:#211d14;color:#f5e8c7;border-color:#5a4825}.action-link{background:#a77a25;color:#fff}
+footer{color:#918978}
+@media(max-width:480px){header h1{font-size:26px}.card{padding:14px}.tabs .tab{flex:1 1 calc(50% - 8px);white-space:normal;min-height:44px}.grid{gap:8px}.stat b{font-size:20px}}
+@media print{body{background:white;color:#111}.card{background:white;color:#111;border:0}.receipt{background:white}}
+
+</style><div class="head"><h2>${esc(settings.gymName)}</h2><p>${esc(settings.tagline)}</p><p>${esc(settings.address)}</p><p><b>${tr('જિમ મોબાઇલ')}:</b> ${esc(settings.gymPhone||DEFAULT_SETTINGS.gymPhone)}</p></div><h3>${tr('સભ્યની સંપૂર્ણ ફી ખાતાવહી / રસીદ')}</h3><p><b>${tr('સભ્યનું નામ')}:</b> ${esc(m.name)}<br><b>${tr('મોબાઇલ નંબર')}:</b> ${esc(m.phone)}<br><b>${tr('મેમ્બરશિપ પ્લાન')}:</b> ${esc(tr(m.plan||'—'))}<br><b>${tr('નોંધણી તારીખ')}:</b> ${dateFmt(m.joined)}</p><div class="sum"><div>${tr('કુલ ચૂકવેલી ફી')}<br><b>${money(total)}</b></div><div>${tr('ચૂકવેલા અલગ મહિના')}<br><b>${mk.size} ${tr('મહિના')}</b></div><div>${tr('કુલ ચુકવણીઓ')}<br><b>${ps.length}</b></div></div><h3>${tr('દરેક ચુકવણીની વિગત')}</h3><table><thead><tr><th>${tr('ક્રમ')}</th><th>${tr('કયા મહિના માટે')}</th><th>${tr('ફી મળ્યાની તારીખ અને વાર')}</th><th>${tr('રકમ')}</th><th>${tr('પદ્ધતિ')}</th></tr></thead><tbody>${rows||`<tr><td colspan="5">${tr('હજુ કોઈ ચુકવણી નોંધાઈ નથી.')}</td></tr>`}</tbody></table><p><b>${tr('હાલની ડ્યુ સ્થિતિ')}:</b> ${dueText}</p><p>${tr('આભાર!')} – BAJRANG GYM</p><button class="print" onclick="window.print()">${tr('પ્રિન્ટ / Save PDF')}</button></html>`;
  w.document.write(html);w.document.close();
 }
 document.getElementById('saveSettings').onclick=()=>{let gymName=document.getElementById('cfgGymName').value.trim(),tagline=document.getElementById('cfgTagline').value.trim(),address=document.getElementById('cfgAddress').value.trim(),gymPhone=document.getElementById('cfgGymPhone').value.trim(),upi=document.getElementById('cfgUpi').value.trim(),prefix=document.getElementById('cfgPrefix').value.trim(),days=Number(document.getElementById('cfgReminderDays').value);if(gymPhone&&!/^\d{10}$/.test(gymPhone))return alert('જિમનો મોબાઇલ નંબર 10 અંકનો હોવો જોઈએ.');if(!gymName||!address||!/^\d{10}$/.test(gymPhone)||!upi||!/^.{2,}@[A-Za-z0-9.-]+$/.test(upi))return alert('જિમનું નામ, સરનામું અને સાચી UPI ID દાખલ કરો.');if(!Number.isInteger(days)||days<0||days>30)return alert('રિમાઇન્ડર 0 થી 30 દિવસ વચ્ચે રાખો.');let plans=[];for(let i=0;i<4;i++){let label=document.getElementById('planLabel'+i).value.trim(),amount=Number(document.getElementById('planAmount'+i).value),months=Number(document.getElementById('planMonths'+i).value);if(!label||!Number.isFinite(amount)||amount<0||!Number.isInteger(months)||months<1||months>36)return alert('દરેક પ્લાનનું નામ, ફી અને મહિનાની સંખ્યા યોગ્ય ભરો.');plans.push({...settings.plans[i],label,name:label+' પ્લાન',amount,months});}settings={...settings,gymName,tagline,address,gymPhone,upi,memberPrefix:prefix||'BG-',reminderDays:days,plans};saveSettingsData();loadSettingsForm();alert('બધી સેટિંગ્સ સાચવાઈ ગઈ.');render();};
@@ -307,6 +458,19 @@ function download(name,data,type){let a=document.createElement('a'),u=URL.create
 document.getElementById('restore').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.members))throw 0;if(!confirm('હાલનો ડેટા બદલીને બેકઅપ લાવવો?'))return;members=x.members;attendance=Array.isArray(x.attendance)?x.attendance:[];expenses=Array.isArray(x.expenses)?x.expenses:[];saveOps();localStorage.setItem(PINKEY,x.pin||'1234');if(x.settings&&typeof x.settings==='object'){settings={...DEFAULT_SETTINGS,...x.settings};localStorage.setItem(SETTINGSKEY,JSON.stringify(settings));applySettings();loadSettingsForm();}persist();alert('બેકઅપ રિસ્ટોર થયો')}catch{alert('ખોટી બેકઅપ ફાઇલ')}};r.readAsText(f)};
 document.getElementById('csv').onclick=()=>{let rows=[['Member No','Name','Phone','Plan','Amount','Payment method','Paid','Joined','Due Date'],...members.map(m=>[m.memberNo||'',m.name,m.phone,m.plan,m.amount,m.method,m.paid?'Yes':'No',new Date(m.joined).toLocaleDateString('en-IN'),dueInfo(m).date.toLocaleDateString('en-IN')])];download('bajrang-gym-members.csv','\ufeff'+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv;charset=utf-8')};
 function dateKey(v){return String(v||'').slice(0,10)}
+function printMemberQR(id){
+ const m=members.find(x=>x.id===id);if(!m)return;
+ if(typeof QRCode==='undefined'){alert('QR સુવિધા માટે ઇન્ટરનેટ ચાલુ રાખો અને પેજ ફરી ખોલો.');return;}
+ const payload=JSON.stringify({gym:'BAJRANG GYM',memberId:m.memberNo||String(m.id),name:m.name,phone:m.phone});
+ const holder=document.createElement('div');holder.style.cssText='position:absolute;left:-9999px;top:-9999px';document.body.appendChild(holder);
+ new QRCode(holder,{text:payload,width:220,height:220,correctLevel:QRCode.CorrectLevel.M});
+ setTimeout(()=>{const canvas=holder.querySelector('canvas'),img=holder.querySelector('img');const src=canvas?canvas.toDataURL('image/png'):(img?img.src:'');holder.remove();if(!src){alert('QR કોડ બની શક્યો નથી.');return;}const w=window.open('','_blank');if(!w){alert('પોપ-અપની પરવાનગી આપો.');return;}
+ w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>BAJRANG GYM ID Card</title><style>body{font-family:Arial,sans-serif;background:#111;color:#f4d27b;display:grid;place-items:center;min-height:95vh}.card{width:320px;background:#191919;border:2px solid #d9ad4b;border-radius:18px;padding:22px;text-align:center}.logo{font-size:13px;letter-spacing:3px}.name{font-size:24px;font-weight:bold;margin:18px 0 8px}.meta{color:#eee;line-height:1.8}.qr{background:white;padding:12px;border-radius:12px;display:inline-block;margin:14px}button{padding:10px 18px;background:#d9ad4b;border:0;border-radius:8px;font-weight:bold}@media print{button{display:none}body{background:white}.card{print-color-adjust:exact;-webkit-print-color-adjust:exact}}</style></head><body><div class="card"><div class="logo">BAJRANG GYM</div><h2>MEMBER ID CARD</h2><div class="qr"><img src="${src}" width="220" height="220"></div><div class="name">${esc(m.name)}</div><div class="meta">સભ્ય ID: ${esc(m.memberNo||String(m.id))}<br>મોબાઇલ: ${esc(m.phone)}<br>પ્લાન: ${esc(m.plan||'—')}</div><p><button onclick="window.print()">પ્રિન્ટ / PDF</button></p></div></body></html>`);w.document.close();},150);
+}
+function reportRowsForMonth(month){const rows=[['પ્રકાર','તારીખ','સભ્ય / ખર્ચ પ્રકાર','રકમ','વિગત']];members.forEach(m=>(m.payments||[]).filter(p=>dateKey(p.date).slice(0,7)===month).forEach(p=>rows.push(['આવક',dateKey(p.date),m.name,p.amount,p.method])));expenses.filter(e=>e.date.slice(0,7)===month).forEach(e=>rows.push(['ખર્ચ',e.date,e.category,e.amount,e.note||'']));return rows;}
+function downloadMemberExcel(){const rows=[['સભ્ય ID','નામ','મોબાઇલ','પ્લાન','ફી','જોડાણ તારીખ','ડ્યુ તારીખ','સ્થિતિ']];members.forEach(m=>rows.push([m.memberNo||m.id,m.name,m.phone,m.plan,m.amount,dateKey(m.joined||''),dateKey(m.due||''),m.paid?'ચૂકવેલ':'બાકી']));const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');download('bajrang-gym-members-'+new Date().toISOString().slice(0,10)+'.csv',csv,'text/csv;charset=utf-8');}
+function printMonthlyReport(){const month=document.getElementById('reportMonth').value||new Date().toISOString().slice(0,7),rows=reportRowsForMonth(month),inc=rows.slice(1).filter(r=>r[0]==='આવક').reduce((a,r)=>a+Number(r[3]||0),0),out=rows.slice(1).filter(r=>r[0]==='ખર્ચ').reduce((a,r)=>a+Number(r[3]||0),0);const w=window.open('','_blank');if(!w){alert('પોપ-અપની પરવાનગી આપો.');return;}const body=rows.slice(1).map(r=>`<tr>${r.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('');w.document.write(`<!doctype html><html lang="gu"><head><meta charset="utf-8"><title>BAJRANG GYM Report ${month}</title><style>body{font-family:Arial,sans-serif;padding:24px;color:#111}h1{color:#98701d}table{width:100%;border-collapse:collapse;margin-top:20px}th,td{border:1px solid #aaa;padding:8px;text-align:left}th{background:#f3e4bd}.totals{display:flex;gap:30px;margin:18px 0;font-weight:bold}@media print{button{display:none}}</style></head><body><h1>BAJRANG GYM</h1><h2>માસિક આવક / ખર્ચ રિપોર્ટ – ${month}</h2><div class="totals"><span>આવક: ₹${inc}</span><span>ખર્ચ: ₹${out}</span><span>ચોખ્ખી આવક: ₹${inc-out}</span></div><table><thead><tr>${rows[0].map(v=>`<th>${esc(v)}</th>`).join('')}</tr></thead><tbody>${body||'<tr><td colspan="5">આ મહિને કોઈ નોંધ નથી.</td></tr>'}</tbody></table><p><button onclick="window.print()">PDF તરીકે સેવ / પ્રિન્ટ</button></p></body></html>`);w.document.close();}
+
 function refreshOperationalPanels(){
  const today=new Date().toISOString().slice(0,10),attDate=document.getElementById('attDate'),attSearch=document.getElementById('attSearchDate');
  if(attDate&&!attDate.value)attDate.value=today;if(attSearch&&!attSearch.value)attSearch.value=today;
@@ -336,7 +500,7 @@ function deleteExpense(id){let pin=prompt('ખર્ચ કાઢવા એડ�
 document.getElementById('saveAttendance').onclick=()=>{let memberId=Number(document.getElementById('attMember').value),date=document.getElementById('attDate').value,status=document.getElementById('attStatus').value;if(!memberId||!date)return alert('સભ્ય અને તારીખ પસંદ કરો.');let old=attendance.find(a=>a.memberId===memberId&&a.date===date);if(old){old.status=status;}else attendance.push({id:Date.now(),memberId,date,status,createdAt:new Date().toISOString()});saveOps();render();alert('હાજરી સાચવાઈ ગઈ.');};
 document.getElementById('saveExpense').onclick=()=>{let date=document.getElementById('expenseDate').value,category=document.getElementById('expenseCategory').value,note=document.getElementById('expenseNote').value.trim(),amount=Number(document.getElementById('expenseAmount').value),method=document.getElementById('expenseMethod').value;if(!date||!Number.isFinite(amount)||amount<=0)return alert('તારીખ અને યોગ્ય રકમ દાખલ કરો.');expenses.unshift({id:Date.now(),date,category,note,amount,method});saveOps();document.getElementById('expenseNote').value='';document.getElementById('expenseAmount').value='';render();alert('ખર્ચ નોંધાઈ ગયો.');};
 document.getElementById('attDate').addEventListener('change',refreshOperationalPanels);document.getElementById('attSearchDate').addEventListener('change',refreshOperationalPanels);document.getElementById('reportMonth').addEventListener('change',refreshOperationalPanels);
-document.getElementById('reportCsv').onclick=()=>{let month=document.getElementById('reportMonth').value||new Date().toISOString().slice(0,7),rows=[['Type','Date','Name/Category','Amount','Details']];members.forEach(m=>(m.payments||[]).filter(p=>dateKey(p.date).slice(0,7)===month).forEach(p=>rows.push(['Income',dateKey(p.date),m.name,p.amount,p.method])));expenses.filter(e=>e.date.slice(0,7)===month).forEach(e=>rows.push(['Expense',e.date,e.category,e.amount,e.note]));download('bajrang-gym-report-'+month+'.csv','\ufeff'+rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv;charset=utf-8');};
+document.getElementById('reportCsv').onclick=()=>{const month=document.getElementById('reportMonth').value||new Date().toISOString().slice(0,7),rows=reportRowsForMonth(month);download('bajrang-gym-report-'+month+'.csv','\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n'),'text/csv;charset=utf-8');};document.getElementById('reportPdf').onclick=printMonthlyReport;document.getElementById('memberExcel').onclick=downloadMemberExcel;
 
 if(window.innerWidth<700){document.getElementById('mainMenu').classList.add('collapsed');document.getElementById('menuToggle').setAttribute('aria-expanded','false')}
 document.getElementById('receivedDate').value=new Date().toISOString().slice(0,10);document.getElementById('feeMonth').value=new Date().toISOString().slice(0,7);
