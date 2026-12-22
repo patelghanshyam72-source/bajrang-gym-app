@@ -70,25 +70,23 @@ body.firebase-locked>header,body.firebase-locked>main{display:none!important}
 #cloudAccountBar button{background:#24201a;color:#f1d18a;border:1px solid #8e7136;border-radius:8px;padding:7px 12px}
 
 /* Branded photo treatment + three-column gold-icon menu */
-body{background:linear-gradient(180deg,#080808e8,#080808f5),url('assets/gym-background.webp') center top/cover fixed no-repeat,var(--bg)}
-header{background:linear-gradient(180deg,#050505d9,#100d08ed),url('assets/gym-background.webp') center 42%/cover no-repeat;padding-top:18px}
-.gym-logo{display:block;width:min(170px,48vw);height:auto;max-height:132px;object-fit:contain;margin:0 auto 8px;filter:drop-shadow(0 4px 12px #d9ad4b55)}
-#firebaseGate{background:linear-gradient(180deg,#050505c9,#080808f2),url('assets/gym-background.webp') center/cover no-repeat}
-#firebaseGate .login-logo{display:block;width:min(190px,58vw);max-height:155px;object-fit:contain;margin:0 auto 14px;border-radius:12px}
+body{background:var(--bg)}
+header{background:linear-gradient(180deg,#111111,#080808);padding-top:18px}
+#firebaseGate{background:radial-gradient(circle at top,#292316,#080808 65%)}
 #firebaseGate .login-card{background:#111e;border-color:#d9ad4b}
 #mainMenu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}
 #mainMenu .tab{white-space:normal;min-width:0;min-height:82px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:9px 5px;font-size:13px;line-height:1.25;border:1px solid #544321;background:linear-gradient(155deg,#1b1b1b,#101010);color:#f4e7c4}
 #mainMenu .tab .menu-icon{font-size:25px;line-height:1;color:#e7bd55;text-shadow:0 0 10px #d9ad4b55}
 #mainMenu .tab.active{background:linear-gradient(135deg,#f2d47d,#bd8a2e);color:#17120a}
 #mainMenu .tab.active .menu-icon{color:#17120a;text-shadow:none}
-@media(max-width:360px){#mainMenu .tab{font-size:11px;min-height:74px}.gym-logo{width:145px}}
+@media(max-width:360px){#mainMenu .tab{font-size:11px;min-height:74px}}
 
 </style>
 </style></head>
 <body class="firebase-locked">
-<div id="firebaseGate"><div class="login-card"><img class="login-logo" src="assets/bajrang-gym-logo.webp" alt="BAJRANG GYM Hanuman logo"><h1>BAJRANG GYM</h1><p>સુરક્ષિત સભ્ય વ્યવસ્થાપન લોગિન</p><form id="firebaseLoginForm"><label for="fbEmail">Email</label><input id="fbEmail" type="email" autocomplete="username" required placeholder="તમારું Email"><label for="fbPassword">Password</label><input id="fbPassword" type="password" autocomplete="current-password" required placeholder="પાસવર્ડ"><button type="submit" id="fbLoginBtn">લોગિન કરો</button><div class="err" id="fbLoginError"></div></form></div></div>
+<div id="firebaseGate"><div class="login-card"><h1>BAJRANG GYM</h1><p>સુરક્ષિત સભ્ય વ્યવસ્થાપન લોગિન</p><form id="firebaseLoginForm"><label for="fbEmail">Email</label><input id="fbEmail" type="email" autocomplete="username" required placeholder="તમારું Email"><label for="fbPassword">Password</label><input id="fbPassword" type="password" autocomplete="current-password" required placeholder="પાસવર્ડ"><button type="submit" id="fbLoginBtn">લોગિન કરો</button><div class="err" id="fbLoginError"></div></form></div></div>
 <div id="cloudAccountBar" class="no-print" style="display:none"><span id="cloudUserLabel"></span><button type="button" id="fbLogoutBtn">Logout</button></div>
-<header><img class="gym-logo" src="assets/bajrang-gym-logo.webp" alt="BAJRANG GYM logo"><h1 id="gymTitle">BAJRANG GYM</h1><p id="gymTagline">FITNESS • STRENGTH • DISCIPLINE</p><p id="gymAddress">Shiv Shakti Arcade, Kadi-Detroj Rd, Detroj, Gujarat 382120</p><a class="gym-phone" id="gymPhoneDisplay" href="tel:8155809850">Contact Number: 8155809850</a></header>
+<header><h1 id="gymTitle">BAJRANG GYM</h1><p id="gymTagline">FITNESS • STRENGTH • DISCIPLINE</p><p id="gymAddress">Shiv Shakti Arcade, Kadi-Detroj Rd, Detroj, Gujarat 382120</p><a class="gym-phone" id="gymPhoneDisplay" href="tel:8155809850">Contact Number: 8155809850</a></header>
 <main>
 <div class="language-bar no-print"><label for="languageSelect">ભાષા પસંદ કરો / Select Language</label><select id="languageSelect" aria-label="Select language"><option value="gu">ગુજરાતી</option><option value="en">English</option><option value="hi">हिन्दी</option></select></div>
 <div class="menu-head no-print"><b>મુખ્ય મેનુ</b><button type="button" class="menu-toggle" id="menuToggle" aria-expanded="true">☰ મેનુ</button></div>
